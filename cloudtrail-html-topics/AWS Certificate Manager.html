@@ -187,6 +187,24 @@
             account.
            </p>
            <p>
+            Certificate telemetry from the AWS Workload Credentials Provider is logged by AWS
+            Workload Telemetry (event source
+            <code class="code">
+             workload-telemetry.amazonaws.com
+            </code>
+            ), not by
+            ACM. These events are data events, so they don't appear in
+            <b>
+             Event
+                history
+            </b>
+            . For more information, see
+            <a href="./acm-supported-actions-in-cloudtrail.html#ct-workload-telemetry">
+             Sending certificate telemetry (PutCertificateTelemetry)
+            </a>
+            .
+           </p>
+           <p>
             Additionally, you can configure other AWS services to further analyze and act upon
             the event data collected in CloudTrail logs.
            </p>

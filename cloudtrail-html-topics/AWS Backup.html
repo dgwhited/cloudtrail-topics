@@ -143,6 +143,9 @@
           <a href="#service-name-info-in-cloudtrail">
            AWS Backup events in CloudTrail
           </a>
+          <a href="#logging-backup-appliance-events">
+           Backup appliance events in CloudTrail
+          </a>
           <a href="#understanding-service-name-entries">
            Understanding AWS Backup log file entries
           </a>
@@ -173,6 +176,17 @@
       include calls from the AWS Backup console and code calls to the AWS Backup API operations. Using the 
       information collected by CloudTrail, you can determine the request that was made to AWS Backup, the 
       IP address from which the request was made, when it was made, and additional details.
+           </p>
+           <p>
+            API calls for backup appliances, resource providers and resource targets are recorded with the event source
+            <code class="code">
+             backup-external.amazonaws.com
+            </code>
+            . For details, see
+            <a href="#logging-backup-appliance-events">
+             Backup appliance events in CloudTrail
+            </a>
+            .
            </p>
            <p>
             Every event or log entry contains information about who generated the request. The identity
@@ -594,6 +608,565 @@
                </code>
               </p>
              </li>
+             <li class="listitem">
+              <p>
+               <code class="code">
+                LogBackupPending
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               <code class="code">
+                LogBackupCapturing
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               <code class="code">
+                LogBackupNotCapturing
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               <code class="code">
+                LogBackupUnknown
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               <code class="code">
+                LogBackupRangeBreak
+               </code>
+              </p>
+             </li>
+            </ul>
+           </div>
+           <h2 id="logging-backup-appliance-events">
+            Backup appliance events in CloudTrail
+           </h2>
+           <p>
+            CloudTrail records API calls and service events for backup appliances, resource providers and resource targets with the event source
+            <code class="code">
+             backup-external.amazonaws.com
+            </code>
+            . These are management events. Resources in these events have the types
+            <code class="code">
+             AWS::BackupExternal::Appliance
+            </code>
+            and
+            <code class="code">
+             AWS::BackupExternal::Node
+            </code>
+            .
+           </p>
+           <p>
+            CloudTrail doesn't record the activation token. In
+            <code class="code">
+             CreateAppliance
+            </code>
+            and
+            <code class="code">
+             GetActivationCredentials
+            </code>
+            events, the token value is hidden.
+           </p>
+           <p>
+            <b>
+             API operations
+            </b>
+           </p>
+           <div class="itemizedlist">
+            <ul class="itemizedlist">
+             <li class="listitem">
+              <p>
+               Appliances:
+               <code class="code">
+                CreateAppliance
+               </code>
+               ,
+               <code class="code">
+                GetAppliance
+               </code>
+               ,
+               <code class="code">
+                ListAppliances
+               </code>
+               ,
+               <code class="code">
+                UpdateAppliance
+               </code>
+               ,
+               <code class="code">
+                DeleteAppliance
+               </code>
+               ,
+               <code class="code">
+                GetActivationCredentials
+               </code>
+               ,
+               <code class="code">
+                AppliancePlatform
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Sizing:
+               <code class="code">
+                GetApplianceSizingRecommendation
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Nodes and disks:
+               <code class="code">
+                GetNode
+               </code>
+               ,
+               <code class="code">
+                ListNodes
+               </code>
+               ,
+               <code class="code">
+                VerifyNodes
+               </code>
+               ,
+               <code class="code">
+                DeleteNode
+               </code>
+               ,
+               <code class="code">
+                ListDisks
+               </code>
+               ,
+               <code class="code">
+                AssociateDisk
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Agents:
+               <code class="code">
+                GetAgentDownload
+               </code>
+               ,
+               <code class="code">
+                GetAgentUpgradeSettings
+               </code>
+               ,
+               <code class="code">
+                PutAgentUpgradeSettings
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Resource providers:
+               <code class="code">
+                CreateResourceProvider
+               </code>
+               ,
+               <code class="code">
+                GetResourceProvider
+               </code>
+               ,
+               <code class="code">
+                ListResourceProviders
+               </code>
+               ,
+               <code class="code">
+                UpdateResourceProvider
+               </code>
+               ,
+               <code class="code">
+                DeleteResourceProvider
+               </code>
+               ,
+               <code class="code">
+                StartResourceProviderSync
+               </code>
+               ,
+               <code class="code">
+                StartResourceProviderMigration
+               </code>
+               ,
+               <code class="code">
+                StartResourceProviderAgentUpgrade
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Resource targets:
+               <code class="code">
+                GetResourceTarget
+               </code>
+               ,
+               <code class="code">
+                ListResourceTargets
+               </code>
+               ,
+               <code class="code">
+                UpdateResourceTarget
+               </code>
+               ,
+               <code class="code">
+                DeleteResourceTarget
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Tags:
+               <code class="code">
+                TagResource
+               </code>
+               ,
+               <code class="code">
+                UntagResource
+               </code>
+               ,
+               <code class="code">
+                ListTags
+               </code>
+              </p>
+             </li>
+            </ul>
+           </div>
+           <p>
+            <code class="code">
+             AppliancePlatform
+            </code>
+            events record calls that the appliance makes to AWS by using its appliance role. All of these calls are authorized by a single IAM action,
+            <code class="code">
+             backup-external:AppliancePlatform
+            </code>
+            , so the appliance role's policy must allow it. The event's
+            <code class="code">
+             userIdentity
+            </code>
+            shows the appliance role, and
+            <code class="code">
+             requestParameters
+            </code>
+            includes the
+            <code class="code">
+             applianceArn
+            </code>
+            . You don't need to act on these events. If they show
+            <code class="code">
+             AccessDenied
+            </code>
+            , check that the appliance role allows
+            <code class="code">
+             backup-external:AppliancePlatform
+            </code>
+            , for example by attaching the
+            <code class="code">
+             AWSBackupServiceRolePolicyForBackupAppliance
+            </code>
+            managed policy. The appliance's health status is CRITICAL in this case, with a notification that the role is the cause.
+           </p>
+           <p>
+            <b>
+             Service events
+            </b>
+           </p>
+           <p>
+            AWS Backup generates the following events when an appliance, node, resource provider or resource target changes state. Events for failures include
+            <code class="code">
+             errorCode
+            </code>
+            and
+            <code class="code">
+             errorMessage
+            </code>
+            . The
+            <code class="code">
+             serviceEventDetails
+            </code>
+            field includes the related ARNs, such as
+            <code class="code">
+             applianceArn
+            </code>
+            and
+            <code class="code">
+             resourceProviderArn
+            </code>
+            , and the
+            <code class="code">
+             resourceProviderType
+            </code>
+            .
+           </p>
+           <div class="itemizedlist">
+            <ul class="itemizedlist">
+             <li class="listitem">
+              <p>
+               Appliance operations:
+               <code class="code">
+                CreateApplianceStarted
+               </code>
+               ,
+               <code class="code">
+                CreateApplianceCompleted
+               </code>
+               ,
+               <code class="code">
+                CreateApplianceFailed
+               </code>
+               ,
+               <code class="code">
+                DeleteApplianceStarted
+               </code>
+               ,
+               <code class="code">
+                DeleteApplianceCompleted
+               </code>
+               ,
+               <code class="code">
+                DeleteApplianceFailed
+               </code>
+               ,
+               <code class="code">
+                UpdateApplianceConfigurationStarted
+               </code>
+               ,
+               <code class="code">
+                UpdateApplianceConfigurationCompleted
+               </code>
+               ,
+               <code class="code">
+                UpdateApplianceConfigurationFailed
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Appliance state:
+               <code class="code">
+                ApplianceTransitionedToDisconnected
+               </code>
+               ,
+               <code class="code">
+                ApplianceTransitionedToSuspended
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Nodes:
+               <code class="code">
+                NodeTransitionedToPendingVerification
+               </code>
+               ,
+               <code class="code">
+                NodeTransitionedToAvailable
+               </code>
+               ,
+               <code class="code">
+                NodeTransitionedToFailed
+               </code>
+               ,
+               <code class="code">
+                DeleteNodeStarted
+               </code>
+               ,
+               <code class="code">
+                DeleteNodeCompleted
+               </code>
+               ,
+               <code class="code">
+                DeleteNodeFailed
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Disks:
+               <code class="code">
+                AssociateDiskStarted
+               </code>
+               ,
+               <code class="code">
+                AssociateDiskCompleted
+               </code>
+               ,
+               <code class="code">
+                AssociateDiskFailed
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Software updates:
+               <code class="code">
+                NodePatchingStarted
+               </code>
+               ,
+               <code class="code">
+                NodePatchingCompleted
+               </code>
+               ,
+               <code class="code">
+                NodePatchingFailed
+               </code>
+               ,
+               <code class="code">
+                AppliancePatchingStarted
+               </code>
+               ,
+               <code class="code">
+                AppliancePatchingCompleted
+               </code>
+               ,
+               <code class="code">
+                AppliancePatchingFailed
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               AWS Support actions on an appliance:
+               <code class="code">
+                AwsBackupSupportActionOnApplianceStarted
+               </code>
+               ,
+               <code class="code">
+                AwsBackupSupportActionOnApplianceSucceeded
+               </code>
+               ,
+               <code class="code">
+                AwsBackupSupportActionOnApplianceFailed
+               </code>
+               ,
+               <code class="code">
+                AwsBackupSupportActionOnApplianceCancelled
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Resource providers:
+               <code class="code">
+                ResourceProviderSyncing
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderSyncCompleted
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderSyncFailed
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderMigrating
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderMigrationCompleted
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderMigrationFailed
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderDeleting
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderDeletionCompleted
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderDeletionFailed
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Resource provider agents:
+               <code class="code">
+                ResourceProviderAgentUpgradePending
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderAgentUpgradeRunning
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderAgentUpgradeCompleted
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderAgentUpgradeFailed
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderAgentUpToDate
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderAgentUpgradeAvailable
+               </code>
+               ,
+               <code class="code">
+                ResourceProviderAgentNonCompliant
+               </code>
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Resource targets:
+               <code class="code">
+                ResourceTargetCreated
+               </code>
+               ,
+               <code class="code">
+                ResourceTargetAvailable
+               </code>
+               ,
+               <code class="code">
+                ResourceTargetUnavailable
+               </code>
+               ,
+               <code class="code">
+                ResourceTargetNotFound
+               </code>
+               ,
+               <code class="code">
+                ResourceTargetDeleting
+               </code>
+               ,
+               <code class="code">
+                ResourceTargetMigrating
+               </code>
+               ,
+               <code class="code">
+                ResourceTargetDeleted
+               </code>
+               ,
+               <code class="code">
+                ResourceTargetTagsSynced
+               </code>
+               ,
+               <code class="code">
+                ResourceTargetTagSyncDropped
+               </code>
+               ,
+               <code class="code">
+                ResourceTargetTagSyncFailed
+               </code>
+              </p>
+             </li>
             </ul>
            </div>
            <h2 id="understanding-service-name-entries">
@@ -769,6 +1342,101 @@
         "iamRoleArn": "arn:aws:iam::123456789012:role/AWSBackup",
         "resourceType": "EBS"
     }
+}</code></pre>
+           <h3 id="logging-appliance-example">
+            Example: Backup appliance log file entries
+           </h3>
+           <p>
+            The following example shows a CloudTrail log entry for the
+            <code class="code">
+             CreateAppliance
+            </code>
+            API call.
+           </p>
+           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
+    "eventVersion": "1.11",
+    "userIdentity": <span>{</span>
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLE:session-name",
+        "arn": "arn:aws:sts::123456789012:assumed-role/Admin/session-name",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+    },
+    "eventTime": "2026-09-23T03:18:44Z",
+    "eventSource": "backup-external.amazonaws.com",
+    "eventName": "CreateAppliance",
+    "awsRegion": "us-west-2",
+    "sourceIPAddress": "192.0.2.10",
+    "userAgent": "aws-cli/2.0",
+    "requestParameters": <span>{</span>
+        "applianceName": "my-appliance",
+        "environmentType": "EC2",
+        "applianceIamRoleArn": "arn:aws:iam::123456789012:role/ApplianceRole",
+        "nodeFaultTolerance": 1,
+        "networkConfiguration": <span>{</span>
+            "subnetGateway": "10.0.0.1",
+            "subnetMask": "255.255.224.0",
+            "dnsServers": ["10.0.0.2"],
+            "ntpServers": ["169.254.169.123"],
+            "domainName": "example.internal",
+            "searchDomains": []
+        },
+        "clientToken": "ffc44b6f-fc86-458d-b133-420785913e55"
+    },
+    "responseElements": <span>{</span>
+        "applianceArn": "arn:aws:backup-external:us-west-2:123456789012:appliance:f832c77e-1a16-4811-ae6a-25bc2f8b8cbf",
+        "createdAt": "2026-09-23T03:18:44Z",
+        "image": "ami-0abcdef1234567890",
+        "activationToken": "HIDDEN_DUE_TO_SECURITY_REASONS",
+        "activationTokenExpiresAt": "2026-09-23T05:18:42Z"
+    },
+    "requestID": "7167c612-c9b8-4df5-a2e3-287edec24136",
+    "eventID": "259d3c69-6f76-4d10-bb21-f228a39608a6",
+    "readOnly": false,
+    "resources": [
+        <span>{</span>
+            "accountId": "123456789012",
+            "type": "AWS::BackupExternal::Appliance",
+            "ARN": "arn:aws:backup-external:us-west-2:123456789012:appliance:f832c77e-1a16-4811-ae6a-25bc2f8b8cbf"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "123456789012",
+    "eventCategory": "Management"
+}</code></pre>
+           <p>
+            The following example shows a CloudTrail log entry for the
+            <code class="code">
+             ResourceProviderSyncCompleted
+            </code>
+            service event.
+           </p>
+           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
+    "eventVersion": "1.11",
+    "userIdentity": <span>{</span>
+        "accountId": "123456789012",
+        "invokedBy": "backup-external.amazonaws.com"
+    },
+    "eventTime": "2026-09-19T10:08:47Z",
+    "eventSource": "backup-external.amazonaws.com",
+    "eventName": "ResourceProviderSyncCompleted",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "backup-external.amazonaws.com",
+    "userAgent": "backup-external.amazonaws.com",
+    "requestParameters": null,
+    "responseElements": null,
+    "eventID": "fe15746b-390b-44bb-bd62-110c57ba15a7",
+    "readOnly": false,
+    "eventType": "AwsServiceEvent",
+    "managementEvent": true,
+    "recipientAccountId": "123456789012",
+    "serviceEventDetails": <span>{</span>
+        "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-vcenter/0tlj3yyabph1tsmutrrq",
+        "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4271e9d3-7f75-4c40-b919-111fb877cc0d",
+        "resourceProviderType": "VMWARE_VCENTER"
+    },
+    "eventCategory": "Management"
 }</code></pre>
            <h2 id="logging-cam-events">
             Logging cross-account management events

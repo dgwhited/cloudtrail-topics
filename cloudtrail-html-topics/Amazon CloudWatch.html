@@ -918,7 +918,7 @@
             CloudWatch data events in CloudTrail
            </h2>
            <p>
-            CloudTrail captures API activities for two groups of CloudWatch data plane operations. The first
+            CloudTrail captures API activities for three groups of CloudWatch data plane operations. The first
             group is the metric data-plane APIs:
             <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricData.html">
              GetMetricData
@@ -956,6 +956,13 @@
             APIs, see
             <a href="./CloudWatch-PromQL-APIs.html">
              Prometheus-compatible APIs
+            </a>
+            .
+            The third group is the Amazon CloudWatch Profiles operations: profile ingestion through the
+            OpenTelemetry Protocol (OTLP) endpoint and the profile query operations. For more
+            information, see
+            <a href="./CloudWatch_Profiles.html">
+             Profiles in Amazon CloudWatch
             </a>
             .
            </p>
@@ -1121,6 +1128,151 @@
                 </p>
                </td>
               </tr>
+              <tr>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  PutOtelProfiles
+                 </code>
+                 (profile data sent through the OpenTelemetry Protocol (OTLP) endpoint)
+                </p>
+               </td>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  AWS::CloudWatch::Dataset
+                 </code>
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  GetProfileTypes
+                 </code>
+                </p>
+               </td>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  AWS::CloudWatch::Dataset
+                 </code>
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  GetProfileLabelNames
+                 </code>
+                </p>
+               </td>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  AWS::CloudWatch::Dataset
+                 </code>
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  GetProfileLabelValues
+                 </code>
+                </p>
+               </td>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  AWS::CloudWatch::Dataset
+                 </code>
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  GetProfileSeries
+                 </code>
+                </p>
+               </td>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  AWS::CloudWatch::Dataset
+                 </code>
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  SelectProfileSeries
+                 </code>
+                </p>
+               </td>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  AWS::CloudWatch::Dataset
+                 </code>
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  SelectProfileMergeStacktraces
+                 </code>
+                </p>
+               </td>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  AWS::CloudWatch::Dataset
+                 </code>
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  GetProfileDiff
+                 </code>
+                </p>
+               </td>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  AWS::CloudWatch::Dataset
+                 </code>
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  SelectProfileHeatmap
+                 </code>
+                </p>
+               </td>
+               <td tabindex="-1">
+                <p>
+                 <code class="code">
+                  AWS::CloudWatch::Dataset
+                 </code>
+                </p>
+               </td>
+              </tr>
              </table>
             </div>
            </div>
@@ -1177,20 +1329,30 @@
             </div>
             <div class="awsdocs-note-text">
              <p>
-              Metrics that you send to CloudWatch through the OpenTelemetry Protocol (OTLP) endpoint
-                are recorded as
-              <code class="code">
-               PutMetricData
-              </code>
-              data events under the
+              CloudTrail records the requests that send metrics and profile data to CloudWatch through the
+                OpenTelemetry Protocol (OTLP) endpoint, and Amazon CloudWatch Profiles query requests, as
+                data events under the
               <code class="code">
                AWS::CloudWatch::Dataset
               </code>
-              resource type (not
+              resource type. To log
+                these events, enable data events with an advanced event selector on this resource
+                type.
+             </p>
+             <p>
+              CloudTrail records OTLP metric requests as
+              <code class="code">
+               PutMetricData
+              </code>
+              events under the
+              <code class="code">
+               AWS::CloudWatch::Dataset
+              </code>
+              resource type, not
               <code class="code">
                AWS::CloudWatch::Metric
               </code>
-              ). These events include an
+              . These events include an
               <code class="code">
                additionalEventData
               </code>
@@ -1201,8 +1363,61 @@
                </span>
                "protocol": "OTLP"}
               </code>
-              . To log these OTLP metric ingestion events, enable
-                data events for the CloudWatch dataset resource type.
+              .
+             </p>
+             <p>
+              Profile data that you send to the OTLP endpoint is recorded as
+              <code class="code">
+               PutOtelProfiles
+              </code>
+              events with
+              <code class="code">
+               readOnly
+              </code>
+              set to
+              <code class="code">
+               false
+              </code>
+              . CloudTrail doesn't record the profile data, so
+              <code class="code">
+               requestParameters
+              </code>
+              is
+              <code class="code">
+               null
+              </code>
+              . Profile query requests are
+                recorded with
+              <code class="code">
+               readOnly
+              </code>
+              set to
+              <code class="code">
+               true
+              </code>
+              . Their
+              <code class="code">
+               requestParameters
+              </code>
+              field contains the query's profile type, label
+                selector, and time range.
+             </p>
+             <p>
+              Query events include label selectors, so don't put sensitive values in profile
+                labels. CloudTrail doesn't log trace and span IDs.
+             </p>
+             <p>
+              The
+              <code class="code">
+               cloudwatch:PutProfileRecords
+              </code>
+              permission covers the ingestion
+                event. The
+              <code class="code">
+               cloudwatch:GetProfileRecords
+              </code>
+              permission covers every query
+                event.
              </p>
             </div>
            </div>
@@ -1269,23 +1484,23 @@
             <div class="awsdocs-note-text">
              <p>
               When you view the
-              <b>
+              <code class="code">
                GetMetricData
-              </b>
+              </code>
               events in CloudTrail, you might see more calls than the calls that you initiated. 
             This is because CloudWatch logs events to CloudTrail for
-              <b>
+              <code class="code">
                GetMetricData
-              </b>
+              </code>
               actions that are initiated by internal components. For example, you'll 
             see
-              <b>
+              <code class="code">
                GetMetricData
-              </b>
+              </code>
               calls initiated by CloudWatch dashboards to refresh widget data, and
-              <b>
+              <code class="code">
                GetMetricData
-              </b>
+              </code>
               calls initiated by a 
             monitoring account to retrieve data from a source account, 
             in cross-account observability. These internally-initiated calls don't incur CloudWatch charges, but they do count toward the number of events
@@ -1295,9 +1510,9 @@
            </div>
            <p>
             The following is an example of a CloudTrail event for a
-            <b>
+            <code class="code">
              GetMetricData
-            </b>
+            </code>
             operation.
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
@@ -1378,9 +1593,9 @@
 }</code></pre>
            <p>
             The following is an example of a CloudTrail event for a
-            <b>
+            <code class="code">
              PutMetricData
-            </b>
+            </code>
             operation.
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
@@ -1446,23 +1661,23 @@
     }</code></pre>
            <p>
             The following is an example of a CloudTrail event for a
-            <b>
+            <code class="code">
              PutMetricData
-            </b>
+            </code>
             operation for metrics that were sent using the OpenTelemetry Protocol (OTLP).
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
     "eventVersion": "1.11",
     "userIdentity": <span>{</span>
         "type": "AssumedRole",
-        "principalId": "AROAEXAMPLEID:i-EXAMPLE0123456789",
+        "principalId": "AROA123456789EXAMPLE:i-EXAMPLE0123456789",
         "arn": "arn:aws:sts::111122223333:assumed-role/CloudWatchAgentServerRole/i-EXAMPLE0123456789",
         "accountId": "111122223333",
         "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
         "sessionContext": <span>{</span>
             "sessionIssuer": <span>{</span>
                 "type": "Role",
-                "principalId": "AROAEXAMPLEID",
+                "principalId": "AROA123456789EXAMPLE",
                 "arn": "arn:aws:iam::111122223333:role/CloudWatchAgentServerRole",
                 "accountId": "111122223333",
                 "userName": "CloudWatchAgentServerRole"
@@ -1505,9 +1720,9 @@
 }</code></pre>
            <p>
             The following is an example of a CloudTrail event for a
-            <b>
+            <code class="code">
              QueryMetrics
-            </b>
+            </code>
             (PromQL) operation.
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
@@ -1537,6 +1752,98 @@
     "resources": [<span>{</span>
         "type": "AWS::CloudWatch::Dataset"
     }],
+    "eventType": "AwsApiCall",
+    "managementEvent": false,
+    "recipientAccountId": "111122223333",
+    "eventCategory": "Data",
+    "tlsDetails": <span>{</span>
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "monitoring.us-east-1.amazonaws.com"
+    }
+}</code></pre>
+           <p>
+            The following is an example of a CloudTrail event for a
+            <code class="code">
+             PutOtelProfiles
+            </code>
+            operation for profile data that was sent using the OpenTelemetry Protocol (OTLP).
+           </p>
+           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
+    "eventVersion": "1.11",
+    "userIdentity": <span>{</span>
+        "type": "AssumedRole",
+        "principalId": "AROA123456789EXAMPLE:i-1234567890abcdef0",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ExampleProfilesCollectorRole/i-1234567890abcdef0",
+        "accountId": "111122223333",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+    },
+    "eventTime": "2026-11-04T14:36:36Z",
+    "eventSource": "monitoring.amazonaws.com",
+    "eventName": "PutOtelProfiles",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "EXAMPLE_IP_ADDRESS",
+    "userAgent": "OpenTelemetry Collector Contrib/0.164.0 (linux/amd64)",
+    "requestParameters": null,
+    "responseElements": null,
+    "requestID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333",
+    "eventID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE44444",
+    "readOnly": false,
+    "resources": [
+        <span>{</span>
+            "type": "AWS::CloudWatch::Dataset",
+            "ARN": "arn:aws:cloudwatch:us-east-1:111122223333:dataset/default"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": false,
+    "recipientAccountId": "111122223333",
+    "eventCategory": "Data",
+    "tlsDetails": <span>{</span>
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "monitoring.us-east-1.amazonaws.com"
+    }
+}</code></pre>
+           <p>
+            The following is an example of a CloudTrail event for a
+            <code class="code">
+             SelectProfileMergeStacktraces
+            </code>
+            operation.
+           </p>
+           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
+    "eventVersion": "1.11",
+    "userIdentity": <span>{</span>
+        "type": "AssumedRole",
+        "principalId": "AROA123456789EXAMPLE:example-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ExampleRole/example-session",
+        "accountId": "111122223333",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+    },
+    "eventTime": "2026-11-04T14:39:49Z",
+    "eventSource": "monitoring.amazonaws.com",
+    "eventName": "SelectProfileMergeStacktraces",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "EXAMPLE_IP_ADDRESS",
+    "userAgent": "curl/8.5.0",
+    "requestParameters": <span>{</span>
+        "profileTypeID": "process_cpu:cpu:nanoseconds:cpu:nanoseconds",
+        "labelSelector": "<span>{</span>}",
+        "start": 1793799587000,
+        "end": 1793803187000,
+        "maxNodes": 4
+    },
+    "responseElements": null,
+    "requestID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+    "eventID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE22222",
+    "readOnly": true,
+    "resources": [
+        <span>{</span>
+            "type": "AWS::CloudWatch::Dataset",
+            "ARN": "arn:aws:cloudwatch:us-east-1:111122223333:dataset/default"
+        }
+    ],
     "eventType": "AwsApiCall",
     "managementEvent": false,
     "recipientAccountId": "111122223333",
@@ -1715,9 +2022,9 @@
            <p>
             The following example shows a 
             CloudTrail log entry that demonstrates the
-            <b>
+            <code class="code">
              GenerateQuery
-            </b>
+            </code>
             action in CloudWatch Metrics Insights.
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
@@ -4455,8 +4762,8 @@
             </a>
            </div>
            <div class="prev-next">
-            <div accesskey="p" class="prev-link" href="./example_iam_GettingStarted_032_section.html" id="previous">
-             Using property variables in monitoring dashboards to monitor multiple serverless functions
+            <div accesskey="p" class="prev-link" href="./cloudwatch-opting-out-of-using-your-data-for-service-improvement.html" id="previous">
+             Opting out of using your data for service improvement
             </div>
             <div accesskey="n" class="next-link" href="./CloudWatch-Tagging.html" id="next">
              Tagging your CloudWatch resources

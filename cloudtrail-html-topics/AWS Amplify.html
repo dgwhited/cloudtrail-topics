@@ -3,47 +3,47 @@
  <head>
   <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
   <title>
-   Logging Amplify API calls using AWS CloudTrail - AWS Amplify Hosting
+   Monitoring AWS Amplify - AWS Amplify
   </title>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="/assets" name="assets_root"/>
-  <meta content="logging-using-cloudtrail" name="target_state"/>
-  <meta content="logging-using-cloudtrail" name="default_state"/>
+  <meta content="monitoring-overview" name="target_state"/>
+  <meta content="monitoring-overview" name="default_state"/>
   <link href="/assets/images/favicon.ico" rel="icon" type="image/ico"/>
   <link href="/assets/images/favicon.ico" rel="shortcut icon" type="image/ico"/>
-  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/logging-using-cloudtrail.html" rel="canonical"/>
-  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/logging-using-cloudtrail.md" rel="alternate" title="Markdown version" type="text/markdown"/>
-  <meta content="Learn how to use to AWS CloudTrail with AWS Amplify to capture calls from the Amplify console and code calls to the Amplify API operations ." name="description"/>
+  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/monitoring-overview.html" rel="canonical"/>
+  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/monitoring-overview.md" rel="alternate" title="Markdown version" type="text/markdown"/>
+  <meta content="Monitor your Amplify app with metrics and logs." name="description"/>
   <meta content="IAD" name="deployment_region"/>
-  <meta content="AWS Amplify Hosting" name="product"/>
+  <meta content="AWS Amplify" name="product"/>
   <meta content="User Guide" name="guide"/>
-  <meta content="AWS Amplify provides a continuous delivery and hosting service for cloud-powered mobile and web applications." name="abstract"/>
+  <meta content="AWS Amplify is a managed service for hosting modern web applications with optional integrated backends. Developers and AI coding agents can deploy through the CLI or Git, develop locally, and deploy website and backend changes together. Backends provide a PostgreSQL database, built-in authentication with multiple sign-in methods, and a PostgREST-compatible data API, with row-level security policies controlling access to data. Native integrations connect apps to Bedrock, S3, and Aurora DSQL. Amplify manages hosting and backend infrastructure and configures IAM permissions and AWS credentials for native integrations." name="abstract"/>
   <meta content="en_us" name="guide-locale"/>
   <meta content="toc-contents.json" name="tocs"/>
-  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/logging-using-cloudtrail.html" rel="canonical"/>
-  <link href="https://docs.aws.amazon.com/id_id/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="id-id" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/id_id/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="id" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/de_de/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="de-de" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/de_de/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="de" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="en-us" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="en" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/es_es/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="es-es" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/es_es/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="es" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/fr_fr/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="fr-fr" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/fr_fr/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="fr" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/it_it/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="it-it" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/it_it/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="it" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/ja_jp/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="ja-jp" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/ja_jp/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="ja" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/ko_kr/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="ko-kr" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/ko_kr/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="ko" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/pt_br/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="pt-br" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/pt_br/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="pt" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/zh_cn/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="zh-cn" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/zh_tw/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="zh-tw" rel="alternate"/>
-  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/logging-using-cloudtrail.html" hreflang="x-default" rel="alternate"/>
-  <meta content="Amplify" name="feedback-item"/>
-  <meta content="AWS Amplify Hosting" name="this_doc_product"/>
+  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/monitoring-overview.html" rel="canonical"/>
+  <link href="https://docs.aws.amazon.com/id_id/amplify/latest/userguide/monitoring-overview.html" hreflang="id-id" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/id_id/amplify/latest/userguide/monitoring-overview.html" hreflang="id" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/de_de/amplify/latest/userguide/monitoring-overview.html" hreflang="de-de" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/de_de/amplify/latest/userguide/monitoring-overview.html" hreflang="de" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/monitoring-overview.html" hreflang="en-us" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/monitoring-overview.html" hreflang="en" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/es_es/amplify/latest/userguide/monitoring-overview.html" hreflang="es-es" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/es_es/amplify/latest/userguide/monitoring-overview.html" hreflang="es" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/fr_fr/amplify/latest/userguide/monitoring-overview.html" hreflang="fr-fr" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/fr_fr/amplify/latest/userguide/monitoring-overview.html" hreflang="fr" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/it_it/amplify/latest/userguide/monitoring-overview.html" hreflang="it-it" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/it_it/amplify/latest/userguide/monitoring-overview.html" hreflang="it" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/ja_jp/amplify/latest/userguide/monitoring-overview.html" hreflang="ja-jp" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/ja_jp/amplify/latest/userguide/monitoring-overview.html" hreflang="ja" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/ko_kr/amplify/latest/userguide/monitoring-overview.html" hreflang="ko-kr" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/ko_kr/amplify/latest/userguide/monitoring-overview.html" hreflang="ko" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/pt_br/amplify/latest/userguide/monitoring-overview.html" hreflang="pt-br" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/pt_br/amplify/latest/userguide/monitoring-overview.html" hreflang="pt" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/zh_cn/amplify/latest/userguide/monitoring-overview.html" hreflang="zh-cn" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/zh_tw/amplify/latest/userguide/monitoring-overview.html" hreflang="zh-tw" rel="alternate"/>
+  <link href="https://docs.aws.amazon.com/amplify/latest/userguide/monitoring-overview.html" hreflang="x-default" rel="alternate"/>
+  <meta content="AWS Starter Home" name="feedback-item"/>
+  <meta content="AWS Amplify" name="this_doc_product"/>
   <meta content="User Guide" name="this_doc_guide"/>
   <head xmlns="http://www.w3.org/1999/xhtml">
    <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js">
@@ -53,12 +53,13 @@
   <script data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'amplify'}" defer="" id="awsc-panorama-bundle" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" type="text/javascript">
   </script>
   <meta id="panorama-serviceSubSection" value="User Guide"/>
-  <meta id="panorama-serviceConsolePage" value="Logging Amplify API calls using AWS CloudTrail"/>
+  <meta id="panorama-serviceConsolePage" value="Monitoring AWS Amplify"/>
+  <meta content="2024.10" name="uiVersion"/>
  </head>
  <body class="awsdocs awsui">
   <div class="awsdocs-container">
    <p>
-    <a href="logging-using-cloudtrail.md">
+    <a href="monitoring-overview.md">
      View a markdown version of this page
     </a>
    </p>
@@ -74,15 +75,14 @@
       <div id="awsdocs-content">
        <head>
         <title>
-         Logging Amplify API calls using AWS CloudTrail - AWS Amplify Hosting
+         Monitoring AWS Amplify - AWS Amplify
         </title>
-        <meta content="/pdfs/amplify/latest/userguide/amplify-console-ug.pdf#logging-using-cloudtrail" name="pdf"/>
-        <meta content="amplify-console-release-notes.rss" name="rss"/>
+        <meta content="/pdfs/amplify/latest/userguide/amplify-ug.pdf#monitoring-overview" name="pdf"/>
+        <meta content="amplifygen3-ug.rss" name="rss"/>
         <meta content="https://repost.aws/tags/TAxd9wmFJAQp-XtLjE63hasw" name="forums"/>
-        <meta content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Amplify&amp;topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/logging-using-cloudtrail.html" name="feedback"/>
-        <meta content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/logging-using-cloudtrail.html" name="feedback-yes"/>
-        <meta content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/logging-using-cloudtrail.html" name="feedback-no"/>
-        <meta content="amplify,hosting,mobile web,reactjs,vuejs,jekyll,angular,aws,ios,android,next.js,ssr,monitoring Amplify apps,Amplify access logs,CloudTrail logging in Amplify,CloudWatch monitoring in Amplify,logging,AWS CloudTrail,API calls,code calls" name="keywords"/>
+        <meta content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=AWS%20Starter%20Home&amp;topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/monitoring-overview.html" name="feedback"/>
+        <meta content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/monitoring-overview.html" name="feedback-yes"/>
+        <meta content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/monitoring-overview.html" name="feedback-no"/>
         <script type="application/ld+json">
          {
     "@context" : "https://schema.org",
@@ -109,14 +109,8 @@
       {
         "@type" : "ListItem",
         "position" : 4,
-        "name" : "Monitoring an Amplify application",
-        "item" : "https://docs.aws.amazon.com/amplify/latest/userguide/access-logs.html"
-      },
-      {
-        "@type" : "ListItem",
-        "position" : 5,
-        "name" : "Logging Amplify API calls using AWS CloudTrail",
-        "item" : "https://docs.aws.amazon.com/amplify/latest/userguide/access-logs.html"
+        "name" : "Monitoring AWS Amplify",
+        "item" : "https://docs.aws.amazon.com/amplify/latest/userguide/monitoring-overview.html"
       }
     ]
 }
@@ -125,7 +119,7 @@
        <body>
         <div id="main">
          <div style="display: none">
-          <a href="/pdfs/amplify/latest/userguide/amplify-console-ug.pdf#logging-using-cloudtrail" rel="noopener noreferrer" target="_blank" title="Open PDF">
+          <a href="/pdfs/amplify/latest/userguide/amplify-ug.pdf#monitoring-overview" rel="noopener noreferrer" target="_blank" title="Open PDF">
           </a>
          </div>
          <div class="breadcrumb" id="breadcrumbs">
@@ -140,19 +134,22 @@
           </a>
          </div>
          <div id="page-toc-src">
-          <a href="#service-name-info-in-cloudtrail">
-           Amplify information in CloudTrail
+          <a href="#where-to-find-metrics">
+           Where to find metrics
           </a>
-          <a href="#understanding-service-name-entries">
-           Understanding Amplify log file entries
+          <a href="#where-to-find-logs">
+           Where to find logs
+          </a>
+          <a href="#monitoring-which-log">
+           Which log should I look in?
           </a>
          </div>
          <div class="awsui-util-container" id="main-content">
           <div id="main-col-body">
            <awsdocs-language-banner data-service="$ctrl.pageService">
            </awsdocs-language-banner>
-           <h1 class="topictitle" id="logging-using-cloudtrail">
-            Logging Amplify API calls using AWS CloudTrail
+           <h1 class="topictitle" id="monitoring-overview">
+            Monitoring AWS Amplify
            </h1>
            <div class="awsdocs-page-header-container">
             <awsdocs-page-header>
@@ -160,291 +157,429 @@
             <awsdocs-filter-selector id="awsdocs-filter-selector">
             </awsdocs-filter-selector>
            </div>
-           <p>
-            AWS Amplify is integrated with AWS CloudTrail, a service that provides a record of actions taken
-    by a user, role, or an AWS service in Amplify. CloudTrail captures all API calls for Amplify as
-    events. The calls captured include calls from the Amplify console and code calls to the
-    Amplify API operations. If you create a trail, you can enable continuous delivery of CloudTrail
-    events to an Amazon S3 bucket, including events for Amplify. If you don't configure a trail, you
-    can still view the most recent events in the CloudTrail console in
-            <b>
-             Event history
-            </b>
-            .
-    Using the information that CloudTrail collects, you can determine the request that was made to
-    Amplify, the IP address from which the request was made, who made the request, when it was
-    made, and additional details.
-           </p>
-           <p>
-            To learn more about CloudTrail, see the
-            <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html">
-             AWS CloudTrail User Guide
-            </a>
-            .
-           </p>
-           <h2 id="service-name-info-in-cloudtrail">
-            Amplify information in CloudTrail
-           </h2>
-           <p>
-            CloudTrail is enabled on your AWS account by default. When activity occurs in
-      Amplify, that activity is recorded in a CloudTrail event along with other AWS service events in
-            <b>
-             Event history
-            </b>
-            . You can view, search, and download recent events in your
-      AWS account. For more information, see
-            <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html">
-             Viewing events with CloudTrail Event history
-            </a>
-            in the
-            <em>
-             AWS CloudTrail User Guide
-            </em>
-            .
-           </p>
-           <p>
-            For an ongoing record of events in your AWS account, including events for Amplify,
-      create a trail. A
-            <em>
-             trail
-            </em>
-            enables CloudTrail to deliver log files to an Amazon S3
-      bucket. By default, when you create a trail in the console, the trail applies to all AWS
-      Regions. The trail logs events from all Regions in the AWS partition and delivers the log
-      files to the Amazon S3 bucket that you specify. Additionally, you can configure other AWS
-      services to further analyze and act upon the event data collected in CloudTrail logs. For more
-      information, see the following in the
-            <em>
-             AWS CloudTrail User Guide
-            </em>
-            :
-           </p>
-           <div class="itemizedlist">
-            <ul class="itemizedlist">
-             <li class="listitem">
-              <p>
-               <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail.html">
-                Creating a trail for your AWS account
-               </a>
-              </p>
-             </li>
-             <li class="listitem">
-              <p>
-               <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-aws-service-specific-topics.html">
-                CloudTrail supported services and integrations
-               </a>
-              </p>
-             </li>
-             <li class="listitem">
-              <p>
-               <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/configure-sns-notifications-for-cloudtrail.html">
-                Configuring Amazon SNS notifications for CloudTrail
-               </a>
-              </p>
-             </li>
-             <li class="listitem">
-              <p>
-               <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/receive-cloudtrail-log-files-from-multiple-regions.html">
-                Receiving CloudTrail log files from multiple regions
-               </a>
-               and
-               <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-receive-logs-from-multiple-accounts.html">
-                Receiving CloudTrail log files from multiple accounts
-               </a>
-              </p>
-             </li>
-            </ul>
+           <div class="awsdocs-note">
+            <div class="awsdocs-note-title">
+             <awsui-icon name="status-info" variant="link">
+             </awsui-icon>
+             <div class="awsdocs-block-title">
+              Welcome to the new AWS Amplify
+             </div>
+            </div>
+            <div class="awsdocs-note-text">
+             <p>
+              Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.
+             </p>
+             <p>
+              Looking for Amplify Hosting? See the
+              <a href="https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html">
+               Amplify Hosting User Guide
+              </a>
+              .
+             </p>
+            </div>
            </div>
            <p>
-            All Amplify operations are logged by CloudTrail and are documented in the
-            <a href="https://docs.aws.amazon.com/amplify/latest/APIReference/Welcome.html">
-             AWS Amplify Console API
-        Reference
-            </a>
-            , the
-            <a href="https://docs.aws.amazon.com/amplify-admin-ui/latest/APIReference/what-is-admin-ui.html">
-             AWS Amplify Admin UI API Reference
-            </a>
-            , and the
-            <a href="https://docs.aws.amazon.com/amplifyuibuilder/latest/APIReference/Welcome.html">
-             Amplify UI Builder API
-                Reference
-            </a>
-            .
-      For example, calls to the
-            <code class="code">
-             CreateApp
-            </code>
-            ,
-            <code class="code">
-             DeleteApp
-            </code>
-            and
-            <code class="code">
-             DeleteBackendEnvironment
-            </code>
-            operations generate entries in the CloudTrail log files.
+            Monitoring helps you keep your app reliable, available, and fast. You can monitor your app with metrics and logs. The metrics and log types that are available depend on how you set up your app.
            </p>
            <p>
-            Every event or log entry contains information about who generated the request. The
-      identity information helps you determine the following:
+            Access logs record the requests to your app, at the sampling rate that you set, for both its web part and its backend. Runtime logs record the output of your appâs server component. Runtime logs exist only for apps that have a server component, and they cover only the requests that reach the server component.
            </p>
-           <div class="itemizedlist">
-            <ul class="itemizedlist">
-             <li class="listitem">
-              <p>
-               Was the request made with root or AWS Identity and Access Management (IAM) user credentials.
-              </p>
-             </li>
-             <li class="listitem">
-              <p>
-               Was the request made with temporary security credentials for a role or
-          federated user.
-              </p>
-             </li>
-             <li class="listitem">
-              <p>
-               Was the request made by another AWS service.
-              </p>
-             </li>
-            </ul>
-           </div>
-           <p>
-            For more information, see the
-            <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html">
-             CloudTrail userIdentity element
-            </a>
-            in the
-            <em>
-             AWS CloudTrail User Guide
-            </em>
-            .
-           </p>
-           <h2 id="understanding-service-name-entries">
-            Understanding Amplify log file entries
+           <h2 id="where-to-find-metrics">
+            Where to find metrics
            </h2>
            <p>
-            A trail is a configuration that enables delivery of events as log files to an Amazon S3 bucket
-      that you specify. CloudTrail log files contain one or more log entries. An event represents a single
-      request from any source and includes information about the requested action, the date and time
-      of the action, request parameters, and so on. CloudTrail log files aren't an ordered stack trace of
-      the public API calls, so they don't appear in any specific order.
+            The following table lists where to find metrics for your app.
            </p>
+           <div class="table-container">
+            <div class="table-contents">
+             <table id="d0e1">
+              <thead>
+               <tr>
+                <th align="left" style="text-align: left;vertical-align: top;">
+                 Topic
+                </th>
+                <th align="left" style="text-align: left;vertical-align: top;">
+                 Description
+                </th>
+               </tr>
+              </thead>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 <a href="./monitoring-with-cloudwatch.html">
+                  CloudWatch metrics
+                 </a>
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The metrics that Amplify publishes to Amazon CloudWatch, including backend metrics, their dimensions, and how to create alarms.
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 <a href="./monitoring-view-metrics.html">
+                  View your metrics
+                 </a>
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The metric graphs for your app in the Amplify console, and how to filter them.
+                </p>
+               </td>
+              </tr>
+             </table>
+            </div>
+           </div>
+           <h2 id="where-to-find-logs">
+            Where to find logs
+           </h2>
            <p>
-            The following example shows a CloudTrail log entry that demonstrates the AWS Amplify Console API
-          Reference
-            <a href="https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListApps.html">
-             <code class="code">
-              ListApps
-             </code>
-            </a>
-            operation.
+            The following table lists the log types for your app.
            </p>
-           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
-    "eventVersion": "1.08",
-    "userIdentity": <span>{</span>
-        "type": "IAMUser",
-        "principalId": "AIDACKCEVSQ6C2EXAMPLE",
-        "arn": "arn:aws:iam::444455556666:user/Mary_Major",
-        "accountId": "444455556666",
-        "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
-        "userName": "Mary_Major",
-        "sessionContext": <span>{</span>
-            "sessionIssuer": <span>{</span>},
-            "webIdFederationData": <span>{</span>},
-            "attributes": <span>{</span>
-                "mfaAuthenticated": "false",
-                "creationDate": "2021-01-12T05:48:10Z"
-            }
-        }
-    },
-    "eventTime": "2021-01-12T06:47:29Z",
-    "eventSource": "amplify.amazonaws.com",
-    "eventName": "ListApps",
-    "awsRegion": "us-west-2",
-    "sourceIPAddress": "192.0.2.255",
-    "userAgent": "aws-internal/3 aws-sdk-java/1.11.898 Linux/4.9.230-0.1.ac.223.84.332.metal1.x86_64 OpenJDK_64-Bit_Server_VM/25.275-b01 java/1.8.0_275 vendor/Oracle_Corporation",
-    "requestParameters": <span>{</span>
-        "maxResults": "100"
-    },
-    "responseElements": null,
-    "requestID": "1c026d0b-3397-405a-95aa-aa43aexample",
-    "eventID": "c5fca3fb-d148-4fa1-ba22-5fa63example",
-    "readOnly": true,
-    "eventType": "AwsApiCall",
-    "managementEvent": true,
-    "eventCategory": "Management",
-    "recipientAccountId": "444455556666"
-}</code></pre>
+           <div class="table-container">
+            <div class="table-contents">
+             <table id="d0e2">
+              <thead>
+               <tr>
+                <th align="left" style="text-align: left;vertical-align: top;">
+                 Topic
+                </th>
+                <th align="left" style="text-align: left;vertical-align: top;">
+                 Description
+                </th>
+               </tr>
+              </thead>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 <a href="./using-access-logs.html">
+                  Access logs for your Amplify app
+                 </a>
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The HTTP request and response records for the requests to your app, at the sampling rate that you set.
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 <a href="./monitoring-runtime-logs.html">
+                  Runtime logs for your Amplify app
+                 </a>
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The output from your appâs server component for the requests that reach it.
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 <a href="./customize-your-app-firewall-monitor.html">
+                  Firewall logs
+                 </a>
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The firewallâs decision for each request, such as allowed or blocked, and the rule that matched.
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 <a href="./deploy-your-app-build-logs.html">
+                  View your build logs
+                 </a>
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The build output for a deployment.
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 <a href="./monitoring-database-logs.html">
+                  Database logs
+                 </a>
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The errors, slow statements, schema changes, and migration statements of your appâs database.
+                </p>
+               </td>
+              </tr>
+             </table>
+            </div>
+           </div>
+           <h2 id="monitoring-which-log">
+            Which log should I look in?
+           </h2>
            <p>
-            The following example shows a CloudTrail log entry that demonstrates the AWS Amplify Admin UI API Reference
-            <a href="https://docs.aws.amazon.com/amplify-admin-ui/latest/APIReference/backend-appid-job-backendenvironmentname.html#backend-appid-job-backendenvironmentnamepost">
-             <code class="code">
-              ListBackendJobs
-             </code>
-            </a>
-            operation.
+            Amplify keeps a separate log for each part of your app, so the log that answers your question depends on what you see. Start with what you see in the following table, and then check the log in the
+            <strong>
+             Look here first
+            </strong>
+            column. If you donât find the cause, check the log in the
+            <strong>
+             Then look at
+            </strong>
+            column at the same time.
            </p>
-           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
-    "eventVersion": "1.08",
-    "userIdentity": <span>{</span>
-        "type": "IAMUser",
-        "principalId": "AIDACKCEVSQ6C2EXAMPLE",
-        "arn": "arn:aws:iam::444455556666:user/Mary_Major",
-        "accountId": "444455556666",
-        "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
-        "userName": "Mary_Major",
-        "sessionContext": <span>{</span>
-            "sessionIssuer": <span>{</span>},
-            "webIdFederationData": <span>{</span>},
-            "attributes": <span>{</span>
-                "mfaAuthenticated": "false",
-                "creationDate": "2021-01-13T00:47:25Z"
-            }
-        }
-    },
-    "eventTime": "2021-01-13T01:15:43Z",
-    "eventSource": "amplifybackend.amazonaws.com",
-    "eventName": "ListBackendJobs",
-    "awsRegion": "us-west-2",
-    "sourceIPAddress": "192.0.2.255",
-    "userAgent": "aws-internal/3 aws-sdk-java/1.11.898 Linux/4.9.230-0.1.ac.223.84.332.metal1.x86_64 OpenJDK_64-Bit_Server_VM/25.275-b01 java/1.8.0_275 vendor/Oracle_Corporation",
-    "requestParameters": <span>{</span>
-        "appId": "d23mv2oexample",
-        "backendEnvironmentName": "staging"
-    },
-    "responseElements": <span>{</span>
-        "jobs": [
-            <span>{</span>
-                "appId": "d23mv2oexample",
-                "backendEnvironmentName": "staging",
-                "jobId": "ed63e9b2-dd1b-4bf2-895b-3d5dcexample",
-                "operation": "CreateBackendAuth",
-                "status": "COMPLETED",
-                "createTime": "1610499932490",
-                "updateTime": "1610500140053"
-            },
-            <span>{</span>
-                "appId": "d23mv2oexample",
-                "backendEnvironmentName": "staging",
-                "jobId": "06904b10-a795-49c1-92b7-185dfexample",
-                "operation": "CreateBackend",
-                "status": "COMPLETED",
-                "createTime": "1610499657938",
-                "updateTime": "1610499704458"
-            }
-        ],
-        "appId": "d23mv2oexample",
-        "backendEnvironmentName": "staging"
-    },
-    "requestID": "7adfabd6-98d5-4b11-bd39-c7deaexample",
-    "eventID": "68769310-c96c-4789-a6bb-68b52example",
-    "readOnly": false,
-    "eventType": "AwsApiCall",
-    "managementEvent": true,
-    "eventCategory": "Management",
-    "recipientAccountId": "444455556666"
-}</code></pre>
+           <div class="table-container">
+            <div class="table-contents">
+             <table id="d0e3">
+              <thead>
+               <tr>
+                <th align="left" style="text-align: left;vertical-align: top;">
+                 What you see
+                </th>
+                <th align="left" style="text-align: left;vertical-align: top;">
+                 Look here first
+                </th>
+                <th align="left" style="text-align: left;vertical-align: top;">
+                 Then look at
+                </th>
+               </tr>
+              </thead>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 A deployment failed
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The deployment log. For more information, see
+                 <a href="./deploy-your-app-build-logs.html">
+                  View your build logs
+                 </a>
+                 .
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 None
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 A page doesnât load or shows an error
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The access logs, with the
+                 <strong>
+                  Surface
+                 </strong>
+                 filter set to
+                 <strong>
+                  Web
+                 </strong>
+                 . For more information, see
+                 <a href="./using-access-logs.html">
+                  Access logs for your Amplify app
+                 </a>
+                 .
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The runtime logs at the same time. For more information, see
+                 <a href="./monitoring-runtime-logs.html">
+                  Runtime logs for your Amplify app
+                 </a>
+                 .
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 Requests are blocked, or users in one place get a 403 error
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The firewall logs. For more information, see
+                 <a href="./customize-your-app-firewall-monitor.html">
+                  Firewall logs
+                 </a>
+                 .
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 None
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 An API call or the SDK returns an error
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The access logs, with the
+                 <strong>
+                  Surface
+                 </strong>
+                 filter set to
+                 <strong>
+                  Backend
+                 </strong>
+                 . Find the request by its request ID. For more information, see
+                 <a href="./using-access-logs.html#using-access-logs-request-id">
+                  Find a backend request by its request ID
+                 </a>
+                 .
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The
+                 <a href="./monitoring-database-logs.html">
+                  database logs
+                 </a>
+                 at the same time, if the reason on the access log line is a database code, such as
+                 <code class="code">
+                  42501
+                 </code>
+                 .
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The app is slow
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The latency metrics. Compare the web and backend graphs to see which part is slow. For the web part of your app, the metric is
+                 <code class="code">
+                  WebLatency
+                 </code>
+                 . For the backend, the metric is
+                 <code class="code">
+                  BackendLatency
+                 </code>
+                 . For more information, see
+                 <a href="./monitoring-view-metrics.html">
+                  View your metrics
+                 </a>
+                 .
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The access logs for that part, and the
+                 <code class="code">
+                  time_taken_ms
+                 </code>
+                 field on each line. For the backend, the slow-query lines in the database logs.
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 Data is missing or wrong, with no error
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The database logs
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 None
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 Your own code connects to the database directly
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The database logs
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 None
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 You want every backend call that one page made
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The access logs. For more information, see
+                 <a href="./using-access-logs.html#using-access-logs-trace">
+                  Follow one page load through your app
+                 </a>
+                 .
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 The database logs for any call that failed
+                </p>
+               </td>
+              </tr>
+              <tr>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 Someone changed the settings of your app
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 AWS CloudTrail. Look for events with the event source
+                 <code class="code">
+                  amplifygen3.amazonaws.com
+                 </code>
+                 .
+                </p>
+               </td>
+               <td align="left" style="text-align: left;vertical-align: top;" tabindex="-1">
+                <p>
+                 None
+                </p>
+               </td>
+              </tr>
+             </table>
+            </div>
+           </div>
            <awsdocs-copyright class="copyright-print">
            </awsdocs-copyright>
            <awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}">
@@ -476,11 +611,11 @@
             </a>
            </div>
            <div class="prev-next">
-            <div accesskey="p" class="prev-link" href="./using-access-logs.html" id="previous">
-             Access logs
+            <div accesskey="p" class="prev-link" href="./cross-service-confused-deputy-prevention.html" id="previous">
+             Cross-service confused deputy prevention
             </div>
-            <div accesskey="n" class="next-link" href="./add-IAM-roles.html" id="next">
-             Using IAM roles with applications
+            <div accesskey="n" class="next-link" href="./monitoring-with-cloudwatch.html" id="next">
+             CloudWatch metrics
             </div>
            </div>
           </div>
@@ -499,7 +634,7 @@
             If you've got a moment, please tell us what we did right so we can do more of it.
            </p>
            <p>
-            <awsui-button click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Amplify&amp;topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/logging-using-cloudtrail.html" id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback">
+            <awsui-button click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=AWS Starter Home&amp;topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/monitoring-overview.html" id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback">
             </awsui-button>
            </p>
           </div>
@@ -516,7 +651,7 @@
             If you've got a moment, please tell us how we can make the documentation better.
            </p>
            <p>
-            <awsui-button click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Amplify&amp;topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/logging-using-cloudtrail.html" id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback">
+            <awsui-button click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=AWS Starter Home&amp;topic_url=https://docs.aws.amazon.com/en_us/amplify/latest/userguide/monitoring-overview.html" id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback">
             </awsui-button>
            </p>
           </div>

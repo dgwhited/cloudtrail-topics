@@ -152,9 +152,6 @@
           <a href="#cloudtrail-integration_apis">
            Logging IAM and AWS STS API requests
           </a>
-          <a href="#cloudtrail-integration_agent-workload-identity">
-           Agent and workload identity events
-          </a>
           <a href="#cloudtrail-integration_api-other-services">
            Logging API requests to other AWS services
           </a>
@@ -228,13 +225,6 @@
               <p>
                <a href="#cloudtrail-integration_apis">
                 Logging IAM and AWS STS API requests
-               </a>
-              </p>
-             </li>
-             <li>
-              <p>
-               <a href="#cloudtrail-integration_agent-workload-identity">
-                Agent and workload identity events
                </a>
               </p>
              </li>
@@ -449,74 +439,6 @@
            </p>
            <p>
             Examples for this type of log entry are presented later in this topic.
-           </p>
-           <h2 id="cloudtrail-integration_agent-workload-identity">
-            Agent and workload identity events
-           </h2>
-           <div class="awsdocs-note">
-            <div class="awsdocs-note-title">
-             <awsui-icon name="status-info" variant="link">
-             </awsui-icon>
-             <div class="awsdocs-block-title">
-              Preview release
-             </div>
-            </div>
-            <div class="awsdocs-note-text">
-             <p>
-              Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
-             </p>
-            </div>
-           </div>
-           <p>
-            CloudTrail logs agent and workload identity control plane actions as IAM events, and workload attestation and credential requests as AWS STS events:
-           </p>
-           <div class="itemizedlist">
-            <ul class="itemizedlist">
-             <li class="listitem">
-              <p>
-               IAM events for creating, deleting, and changing workload identity providers, templates, their policies, and outbound signers.
-              </p>
-             </li>
-             <li class="listitem">
-              <p>
-               AWS STS events
-               <code class="code">
-                IssueWorkloadIdentityContext
-               </code>
-               ,
-               <code class="code">
-                GetWebIdentityToken
-               </code>
-               with TokenType
-               <code class="code">
-                JWT_SVID
-               </code>
-               , and
-               <code class="code">
-                GetCertificate
-               </code>
-               .
-              </p>
-             </li>
-             <li class="listitem">
-              <p>
-               AssumeRole events that attach an agent or workload identity to a role session.
-              </p>
-             </li>
-            </ul>
-           </div>
-           <p>
-            When an organization-level provider or template is created, changed, or deleted from a member account, for example by a delegated administrator, CloudTrail records the event in both the calling account and the organization's management account.
-           </p>
-           <p>
-            For IssueWorkloadIdentityContext, CloudTrail records the attestation document without redaction, and redacts the signed context assertion. Calls that a workload makes to other AWS services are recorded with the role session that carries its agent and workload identity.
-           </p>
-           <p>
-            For details and example queries, see
-            <a href="./workload-identity-logging-monitoring.html">
-             Logging and monitoring agent and workload identity
-            </a>
-            .
            </p>
            <h2 id="cloudtrail-integration_api-other-services">
             Logging API requests to other AWS services

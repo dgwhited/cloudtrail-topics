@@ -167,17 +167,49 @@
             AWS Clean Rooms is integrated with AWS CloudTrail, a service that provides a record of actions taken
     by a user, role, or an AWS service in AWS Clean Rooms. CloudTrail captures all API calls for AWS Clean Rooms as
     events. The calls captured include calls from the AWS Clean Rooms console and code calls to the
-    AWS Clean Rooms API operations. If you create a trail, you can enable continuous delivery of CloudTrail
-    events to an Amazon S3 bucket, including events for AWS Clean Rooms. If you don't configure a trail, you
-    can still view the most recent events in the CloudTrail console in
+    AWS Clean Rooms API operations.
+           </p>
+           <p>
+            If you create a trail, you can enable continuous delivery of CloudTrail events to an Amazon S3 bucket,
+    including events for AWS Clean Rooms. If you don't configure a trail, you can still view the most
+    recent events in the CloudTrail console in
             <b>
              Event history
             </b>
             .
-    Using the information collected by CloudTrail, you can determine the request that was made to
-    AWS Clean Rooms, the IP address from which the request was made, who made the request, when it was
-    made, and additional details.
            </p>
+           <p>
+            Using the information collected by CloudTrail, you can determine the following:
+           </p>
+           <div class="itemizedlist">
+            <ul class="itemizedlist">
+             <li class="listitem">
+              <p>
+               The request that was made to AWS Clean Rooms
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               The IP address from which the request was made
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Who made the request
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               When the request was made
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               Additional details
+              </p>
+             </li>
+            </ul>
+           </div>
            <p>
             To learn more about CloudTrail, see the
             <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/">
@@ -256,13 +288,12 @@
             </ul>
            </div>
            <p>
-            All AWS Clean Rooms actions are logged by CloudTrail and are documented in the
+            CloudTrail logs all AWS Clean Rooms actions. The
             <a href="https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html">
-             <em>
-              AWS Clean Rooms API Reference
-             </em>
+             AWS Clean Rooms API Reference
             </a>
-            .
+            documents
+      these actions.
            </p>
            <p>
             Every event or log entry contains information about who generated the request. The
@@ -352,20 +383,20 @@
            <h3 id="startprotectedquery_successful">
             StartProtectedQuery (successful)
            </h3>
-           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
+           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
     "eventVersion": "1.08",
     "userIdentity": <span>{</span>
         "type": "AssumedRole",
         "principalId": "EXAMPLE_PRINCIPAL_ID",
-        "arn": "arn:aws:sts::123456789012:assumed-role/query-runner/jdoe",
-        "accountId": "123456789012",
+        "arn": "arn:aws:sts::111122223333:assumed-role/query-runner/jdoe",
+        "accountId": "111122223333",
         "accessKeyId": "EXAMPLE_KEY_ID",
         "sessionContext": <span>{</span>
             "sessionIssuer": <span>{</span>
                 "type": "Role",
                 "principalId": "EXAMPLE_PRINCIPAL_ID",
-                "arn": "arn:aws:iam::123456789012:role/query-runner",
-                "accountId": "123456789012",
+                "arn": "arn:aws:iam::111122223333:role/query-runner",
+                "accountId": "111122223333",
                 "userName": "query-runner"
             },
             "webIdFederationData": <span>{</span>},
@@ -386,7 +417,7 @@
             "outputConfiguration": <span>{</span>
                 "s3": <span>{</span>
                     "resultFormat": "CSV",
-                    "bucket": "cleanrooms-queryresults-jdoe-test",
+                    "bucket": "amzn-s3-demo-bucket",
                     "keyPrefix": "test"
                 }
             }
@@ -400,12 +431,12 @@
         "protectedQuery": <span>{</span>
             "createTime": 1680897212.279,
             "id": "f5988bf1-771a-4141-82a8-26fcc4e41c9f",
-            "membershipArn": "arn:aws:cleanrooms:us-east-2:123456789012:membership/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "membershipArn": "arn:aws:cleanrooms:us-east-2:111122223333:membership/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
             "membershipId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
             "resultConfiguration": <span>{</span>
                 "outputConfiguration": <span>{</span>
                     "s3": <span>{</span>
-                        "bucket": "cleanrooms-queryresults-jdoe-test",
+                        "bucket": "amzn-s3-demo-bucket",
                         "keyPrefix": "test",
                         "resultFormat": "CSV"
                     }
@@ -420,26 +451,26 @@
     "readOnly": false,
     "eventType": "AwsApiCall",
     "managementEvent": true,
-    "recipientAccountId": "123456789012",
+    "recipientAccountId": "111122223333",
     "eventCategory": "Management"
 }</code></pre>
            <h3 id="startprotectedquery_failed">
             StartProtectedQuery (failed)
            </h3>
-           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
+           <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
     "eventVersion": "1.08",
     "userIdentity": <span>{</span>
         "type": "AssumedRole",
         "principalId": "EXAMPLE_PRINCIPAL_ID",
-        "arn": "arn:aws:sts::123456789012:assumed-role/query-runner/jdoe",
-        "accountId": "123456789012",
+        "arn": "arn:aws:sts::111122223333:assumed-role/query-runner/jdoe",
+        "accountId": "111122223333",
         "accessKeyId": "EXAMPLE_KEY_ID",
         "sessionContext": <span>{</span>
             "sessionIssuer": <span>{</span>
                 "type": "Role",
                 "principalId": "EXAMPLE_PRINCIPAL_ID",
-                "arn": "arn:aws:iam::123456789012:role/query-runner",
-                "accountId": "123456789012",
+                "arn": "arn:aws:iam::111122223333:role/query-runner",
+                "accountId": "111122223333",
                 "userName": "query-runner"
             },
             "webIdFederationData": <span>{</span>},
@@ -461,7 +492,7 @@
             "outputConfiguration": <span>{</span>
                 "s3": <span>{</span>
                     "resultFormat": "CSV",
-                    "bucket": "cleanrooms-queryresults-jdoe-test",
+                    "bucket": "amzn-s3-demo-bucket",
                     "keyPrefix": "test"
                 }
             }
@@ -479,7 +510,7 @@
     "readOnly": false,
     "eventType": "AwsApiCall",
     "managementEvent": true,
-    "recipientAccountId": "123456789012",
+    "recipientAccountId": "111122223333",
     "eventCategory": "Management"
 }</code></pre>
            <awsdocs-copyright class="copyright-print">

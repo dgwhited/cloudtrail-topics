@@ -172,7 +172,7 @@
              AWS CloudTrail
             </a>
             a service that provides a record of actions taken by a user, role, or an 
-      AWS service service. CloudTrail captures all API calls for AWS Backup as events. The calls captured 
+      AWS service. CloudTrail captures all API calls for AWS Backup as events. The calls captured 
       include calls from the AWS Backup console and code calls to the AWS Backup API operations. Using the 
       information collected by CloudTrail, you can determine the request that was made to AWS Backup, the 
       IP address from which the request was made, when it was made, and additional details.
@@ -252,6 +252,9 @@
         Lake
             </a>
             event data store.
+           </p>
+           <p>
+            You have the following options:
            </p>
            <div class="variablelist">
             <dl>
@@ -374,6 +377,9 @@
              AWS CloudTrail User Guide
             </em>
             .
+           </p>
+           <p>
+            AWS Backup generates the following CloudTrail events:
            </p>
            <div class="itemizedlist">
             <ul class="itemizedlist">
@@ -674,10 +680,11 @@
             </code>
             events, the token value is hidden.
            </p>
+           <h3 id="appliance-ct-api-operations">
+            API operations
+           </h3>
            <p>
-            <b>
-             API operations
-            </b>
+            CloudTrail records the following AWS Backup API operations:
            </p>
            <div class="itemizedlist">
             <ul class="itemizedlist">
@@ -873,13 +880,11 @@
             </code>
             managed policy. The appliance's health status is CRITICAL in this case, with a notification that the role is the cause.
            </p>
+           <h3 id="appliance-ct-service-events">
+            Service events
+           </h3>
            <p>
-            <b>
-             Service events
-            </b>
-           </p>
-           <p>
-            AWS Backup generates the following events when an appliance, node, resource provider or resource target changes state. Events for failures include
+            Events for failures include
             <code class="code">
              errorCode
             </code>
@@ -904,6 +909,9 @@
              resourceProviderType
             </code>
             .
+           </p>
+           <p>
+            AWS Backup generates the following events when an appliance, node, resource provider, or resource target changes state:
            </p>
            <div class="itemizedlist">
             <ul class="itemizedlist">
@@ -1192,19 +1200,19 @@
             <code class="code">
              DeleteRecoveryPoint
             </code>
-            actions and also the
+            operations and also the
             <code class="code">
              BackupJobCompleted
             </code>
-            event.
+            event:
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
     "eventVersion": "1.05",
     "userIdentity": <span>{</span>
         "type": "Root",
-        "principalId": "123456789012",
-        "arn": "arn:aws:iam::123456789012:root",
-        "accountId": "123456789012",
+        "principalId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:root",
+        "accountId": "111122223333",
         "accessKeyId": "AKIAI44QH8DHBEXAMPLE",
         "sessionContext": <span>{</span>
             "attributes": <span>{</span>
@@ -1217,17 +1225,17 @@
     "eventSource": "backup.amazonaws.com",
     "eventName": "StartBackupJob",
     "awsRegion": "us-east-1",
-    "sourceIPAddress": "12.34.567.89",
+    "sourceIPAddress": "192.0.2.10",
     "userAgent": "aws-internal/3 aws-sdk-java/1.11.465 Linux/4.9.124-0.1.ac.198.73.329.metal1.x86_64 OpenJDK_64-Bit_Server_VM/25.192-b12 java/1.8.0_192",
     "requestParameters": <span>{</span>
         "backupVaultName": "Default",
-        "resourceArn": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00a422a05b9c6asd3",
-        "iamRoleArn": "arn:aws:iam::123456789012:role/AWSBackup",
+        "resourceArn": "arn:aws:ec2:us-east-1:111122223333:volume/vol-00a422a05b9c6asd3",
+        "iamRoleArn": "arn:aws:iam::111122223333:role/AWSBackup",
         "startWindowMinutes": 60
     },
     "responseElements": <span>{</span>
         "backupJobId": "8a3c2a87-b23e-4d56-b045-fa9e88ede4e6",
-        "creationDate": "Jan 10, 2019 1:45:24 PM"
+        "creationDate": "2019-01-10T13:45:24Z"
     },
     "requestID": "98cf4d59-8c76-49f7-9201-790743931234",
     "eventID": "fe8146a5-7812-4a95-90ad-074498be1234",
@@ -1238,9 +1246,9 @@
     "eventVersion": "1.05",
     "userIdentity": <span>{</span>
         "type": "Root",
-        "principalId": "123456789012",
-        "arn": "arn:aws:iam::123456789012:root",
-        "accountId": "123456789012",
+        "principalId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:root",
+        "accountId": "111122223333",
         "accessKeyId": "AKIAI44QH8DHBEXAMPLE",
         "sessionContext": <span>{</span>
             "attributes": <span>{</span>
@@ -1253,7 +1261,7 @@
     "eventSource": "backup.amazonaws.com",
     "eventName": "StartRestoreJob",
     "awsRegion": "us-east-1",
-    "sourceIPAddress": "12.34.567.89",
+    "sourceIPAddress": "192.0.2.10",
     "userAgent": "aws-internal/3 aws-sdk-java/1.11.465 Linux/4.9.124-0.1.ac.198.73.329.metal1.x86_64 OpenJDK_64-Bit_Server_VM/25.192-b12 java/1.8.0_192",
     "requestParameters": <span>{</span>
         "recoveryPointArn": "arn:aws:ec2:us-east-1::snapshot/snap-00a129455bdbc9d99",
@@ -1262,7 +1270,7 @@
             "availabilityZone": "us-east-1b",
             "volumeSize": "100"
         },
-        "iamRoleArn": "arn:aws:iam::123456789012:role/AWSBackup",
+        "iamRoleArn": "arn:aws:iam::111122223333:role/AWSBackup",
         "idempotencyToken": "a9c8b4fb-d369-4a58-944b-942e442a8fe3",
         "resourceType": "EBS"
     },
@@ -1278,9 +1286,9 @@
     "eventVersion": "1.05",
     "userIdentity": <span>{</span>
         "type": "Root",
-        "principalId": "123456789012",
-        "arn": "arn:aws:iam::123456789012:root",
-        "accountId": "123456789012",
+        "principalId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:root",
+        "accountId": "111122223333",
         "accessKeyId": "AKIAI44QH8DHBEXAMPLE",
         "sessionContext": <span>{</span>
             "attributes": <span>{</span>
@@ -1293,7 +1301,7 @@
     "eventSource": "backup.amazonaws.com",
     "eventName": "DeleteRecoveryPoint",
     "awsRegion": "us-east-1",
-    "sourceIPAddress": "12.34.567.89",
+    "sourceIPAddress": "192.0.2.10",
     "userAgent": "aws-internal/3 aws-sdk-java/1.11.465 Linux/4.9.124-0.1.ac.198.73.329.metal1.x86_64 OpenJDK_64-Bit_Server_VM/25.192-b12 java/1.8.0_192",
     "requestParameters": <span>{</span>
         "backupVaultName": "Default",
@@ -1308,7 +1316,7 @@
 <span>{</span>
     "eventVersion": "1.05",
     "userIdentity": <span>{</span>
-        "accountId": "123456789012",
+        "accountId": "111122223333",
         "invokedBy": "backup.amazonaws.com"
     },
     "eventTime": "2019-01-10T08:24:39Z",
@@ -1331,15 +1339,15 @@
         "percentDone": 100,
         "backupJobId": "8A8E738B-A8C5-E058-8224-90FA323A3C0E",
         "backupVaultName": "BackupVault",
-        "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:BackupVault",
+        "backupVaultArn": "arn:aws:backup:us-east-1:111122223333:backup-vault:BackupVault",
         "recoveryPointArn": "arn:aws:ec2:us-east-1::snapshot/snap-07ce8c3141d361233",
-        "resourceArn": "arn:aws:ec2:us-east-1:123456789012:volume/vol-06692095a6a421233",
+        "resourceArn": "arn:aws:ec2:us-east-1:111122223333:volume/vol-06692095a6a421233",
         "creationDate": <span>{</span>
             "seconds": 1547101638,
             "nanos": 272000000
         },
         "backupSizeInBytes": 8589934592,
-        "iamRoleArn": "arn:aws:iam::123456789012:role/AWSBackup",
+        "iamRoleArn": "arn:aws:iam::111122223333:role/AWSBackup",
         "resourceType": "EBS"
     }
 }</code></pre>
@@ -1351,15 +1359,15 @@
             <code class="code">
              CreateAppliance
             </code>
-            API call.
+            API call:
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
     "eventVersion": "1.11",
     "userIdentity": <span>{</span>
         "type": "AssumedRole",
         "principalId": "AROAEXAMPLE:session-name",
-        "arn": "arn:aws:sts::123456789012:assumed-role/Admin/session-name",
-        "accountId": "123456789012",
+        "arn": "arn:aws:sts::111122223333:assumed-role/Admin/session-name",
+        "accountId": "111122223333",
         "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
     },
     "eventTime": "2026-09-23T03:18:44Z",
@@ -1371,7 +1379,7 @@
     "requestParameters": <span>{</span>
         "applianceName": "my-appliance",
         "environmentType": "EC2",
-        "applianceIamRoleArn": "arn:aws:iam::123456789012:role/ApplianceRole",
+        "applianceIamRoleArn": "arn:aws:iam::111122223333:role/ApplianceRole",
         "nodeFaultTolerance": 1,
         "networkConfiguration": <span>{</span>
             "subnetGateway": "10.0.0.1",
@@ -1384,7 +1392,7 @@
         "clientToken": "ffc44b6f-fc86-458d-b133-420785913e55"
     },
     "responseElements": <span>{</span>
-        "applianceArn": "arn:aws:backup-external:us-west-2:123456789012:appliance:f832c77e-1a16-4811-ae6a-25bc2f8b8cbf",
+        "applianceArn": "arn:aws:backup-external:us-west-2:111122223333:appliance:f832c77e-1a16-4811-ae6a-25bc2f8b8cbf",
         "createdAt": "2026-09-23T03:18:44Z",
         "image": "ami-0abcdef1234567890",
         "activationToken": "HIDDEN_DUE_TO_SECURITY_REASONS",
@@ -1395,14 +1403,14 @@
     "readOnly": false,
     "resources": [
         <span>{</span>
-            "accountId": "123456789012",
+            "accountId": "111122223333",
             "type": "AWS::BackupExternal::Appliance",
-            "ARN": "arn:aws:backup-external:us-west-2:123456789012:appliance:f832c77e-1a16-4811-ae6a-25bc2f8b8cbf"
+            "ARN": "arn:aws:backup-external:us-west-2:111122223333:appliance:f832c77e-1a16-4811-ae6a-25bc2f8b8cbf"
         }
     ],
     "eventType": "AwsApiCall",
     "managementEvent": true,
-    "recipientAccountId": "123456789012",
+    "recipientAccountId": "111122223333",
     "eventCategory": "Management"
 }</code></pre>
            <p>
@@ -1410,12 +1418,12 @@
             <code class="code">
              ResourceProviderSyncCompleted
             </code>
-            service event.
+            service event:
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
     "eventVersion": "1.11",
     "userIdentity": <span>{</span>
-        "accountId": "123456789012",
+        "accountId": "111122223333",
         "invokedBy": "backup-external.amazonaws.com"
     },
     "eventTime": "2026-09-19T10:08:47Z",
@@ -1430,10 +1438,10 @@
     "readOnly": false,
     "eventType": "AwsServiceEvent",
     "managementEvent": true,
-    "recipientAccountId": "123456789012",
+    "recipientAccountId": "111122223333",
     "serviceEventDetails": <span>{</span>
-        "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-vcenter/0tlj3yyabph1tsmutrrq",
-        "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4271e9d3-7f75-4c40-b919-111fb877cc0d",
+        "resourceProviderArn": "arn:aws:backup-external:us-east-1:111122223333:resource-provider:vmware-vcenter/0tlj3yyabph1tsmutrrq",
+        "applianceArn": "arn:aws:backup-external:us-east-1:111122223333:appliance:4271e9d3-7f75-4c40-b919-111fb877cc0d",
         "resourceProviderType": "VMWARE_VCENTER"
     },
     "eventCategory": "Management"
@@ -1499,12 +1507,12 @@
             <code class="code">
              CreateOrganizationalBackupPlan
             </code>
-            action.
+            action:
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
     "eventVersion": "1.05",
     "userIdentity": <span>{</span>
-        "accountId": "123456789012",
+        "accountId": "111122223333",
         "invokedBy": "backup.amazonaws.com"},
     "eventTime": "2020-06-02T00:34:00Z",
     "eventSource": "backup.amazonaws.com",
@@ -1521,16 +1529,16 @@
     "serviceEventDetails": <span>{</span>
         "backupPlanId": "orgs/544033d1-b19c-3f2a-9c20-40bcfa82ca68",
         "backupPlanVersionId": "ZTA1Y2ZjZDYtNmRjMy00ZTA1LWIyNTAtM2M1NzQ4OThmNzRj",
-        "backupPlanArn": "arn:aws:backup:ca-central-1:123456789012:backup-plan:orgs/544033d1-b19c-3f2a-9c20-40bcfa82ca68",
+        "backupPlanArn": "arn:aws:backup:ca-central-1:111122223333:backup-plan:orgs/544033d1-b19c-3f2a-9c20-40bcfa82ca68",
         "backupPlanName": "mybackupplan",
-        "backupRules": "[<span>{</span>\"id\":\"745fd0ea-7f57-3f35-8a0e-ed4b8c48a8e2\",\"name\":\"hourly\",\"description\":null,\"cryopodArn\":\"arn:aws:backup:ca-central-1:123456789012:backup-vault:ControllerCAMTestBackupVault\",\"scheduleExpression\":\"cron(0 0/1 ? * * *)\",\"startWindow\":\"PT1H\",\"completionWindow\":\"PT2H\",\"lifecycle\":<span>{</span>\"moveToColdStorageAfterDays\":null,\"deleteAfterDays\":\"7\"},\"tags\":null,\"copyActions\":[]}]",
-        "backupSelections": "[<span>{</span>\"name\":\"selectiondatatype\",\"arn\":\"arn:aws:backup:ca-central-1:123456789012:selection:8b40c6d9-3641-3d49-926d-a075ea715686\",\"role\":\"arn:aws:iam::123456789012:role/OrganizationmyRoleTestRole\",\"resources\":[],\"notResources\":[],\"conditions\":[<span>{</span>\"type\":\"STRINGEQUALS\",\"key\":\"dataType\",\"value\":\"PII\"},<span>{</span>\"type\":\"STRINGEQUALS\",\"key\":\"dataType\",\"value\":\"RED\"}],\"creationDate\":\"2020-06-02T00:34:00.695Z\",\"creatorRequestId\":null}]",
+        "backupRules": "[<span>{</span>\"id\":\"745fd0ea-7f57-3f35-8a0e-ed4b8c48a8e2\",\"name\":\"hourly\",\"description\":null,\"cryopodArn\":\"arn:aws:backup:ca-central-1:111122223333:backup-vault:ControllerCAMTestBackupVault\",\"scheduleExpression\":\"cron(0 0/1 ? * * *)\",\"startWindow\":\"PT1H\",\"completionWindow\":\"PT2H\",\"lifecycle\":<span>{</span>\"moveToColdStorageAfterDays\":null,\"deleteAfterDays\":\"7\"},\"tags\":null,\"copyActions\":[]}]",
+        "backupSelections": "[<span>{</span>\"name\":\"selectiondatatype\",\"arn\":\"arn:aws:backup:ca-central-1:111122223333:selection:8b40c6d9-3641-3d49-926d-a075ea715686\",\"role\":\"arn:aws:iam::111122223333:role/OrganizationmyRoleTestRole\",\"resources\":[],\"notResources\":[],\"conditions\":[<span>{</span>\"type\":\"STRINGEQUALS\",\"key\":\"dataType\",\"value\":\"PII\"},<span>{</span>\"type\":\"STRINGEQUALS\",\"key\":\"dataType\",\"value\":\"RED\"}],\"creationDate\":\"2020-06-02T00:34:00.695Z\",\"creatorRequestId\":null}]",
         "creationDate": <span>{</span>
             "seconds": 1591058040,
             "nanos": 695000000
         },
         "organizationId": "org-id",
-        "accountId": "123456789012"
+        "accountId": "111122223333"
     }
 }</code></pre>
            <p>
@@ -1538,12 +1546,12 @@
             <code class="code">
              DeleteOrganizationalBackupPlan
             </code>
-            action.
+            action:
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
     "eventVersion": "1.05",
     "userIdentity": <span>{</span>
-        "accountId": "123456789012",
+        "accountId": "111122223333",
         "invokedBy": "backup.amazonaws.com"
     },
     "eventTime": "2020-06-02T00:34:25Z",
@@ -1561,14 +1569,14 @@
     "serviceEventDetails": <span>{</span>
         "backupPlanId": "orgs/544033d1-b19c-3f2a-9c20-40bcfa82ca68",
         "backupPlanVersionId": "ZTA1Y2ZjZDYtNmRjMy00ZTA1LWIyNTAtM2M1NzQ4OThmNzRj",
-        "backupPlanArn": "arn:aws:backup:ca-central-1:123456789012:backup-plan:orgs/544033d1-b19c-3f2a-9c20-40bcfa82ca68",
+        "backupPlanArn": "arn:aws:backup:ca-central-1:111122223333:backup-plan:orgs/544033d1-b19c-3f2a-9c20-40bcfa82ca68",
         "backupPlanName": "mybackupplan",
         "deletionDate": <span>{</span>
             "seconds": 1591058065,
             "nanos": 519000000
         },
         "organizationId": "org-id",
-        "accountId": "123456789012"
+        "accountId": "111122223333"
     }
 }</code></pre>
            <p>
@@ -1577,12 +1585,12 @@
              InvalidOrganizationBackupPlan
             </code>
             , which is sent when AWS Backup receives an invalid
-          backup plan from Organizations.
+          backup plan from Organizations:
            </p>
            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
     "eventVersion": "1.08",
     "userIdentity": <span>{</span>
-        "accountId": "123456789012",
+        "accountId": "111122223333",
         "invokedBy": "backup.amazonaws.com"
     },
     "eventTime": "2022-06-11T13:29:23Z",
@@ -1597,7 +1605,7 @@
     "readOnly": false,
     "eventType": "AwsServiceEvent",
     "managementEvent": true,
-    "recipientAccountId": "987654321098",
+    "recipientAccountId": "444455556666",
     "serviceEventDetails": <span>{</span>
         "effectivePolicyVersion": 7,
         "effectivePolicyId": "12345678-a9b0-123c-45d6-78e901f23456",
@@ -1638,7 +1646,7 @@
             }
         },
         "organizationId": "org-id",
-        "accountId": "123456789012"
+        "accountId": "111122223333"
     },
     "eventCategory": "Management"
 }</code></pre>

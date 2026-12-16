@@ -1191,13 +1191,16 @@
               <code class="code">
                inferenceRegion
               </code>
-              entry reports the Region where
+              entry reports a Region where
         inference ran, which can differ from
               <code class="code">
                awsRegion
               </code>
               , the Region that recorded the
-        event, when the request used a cross-Region inference profile.
+        event, when the request used a cross-Region inference profile. Treat it as one Region that
+        served the request rather than a complete record of where the request was processed. Amazon Bedrock can
+        choose a Region for each model call a request makes, and an event doesn't name every Region
+        involved.
              </p>
             </div>
            </div>

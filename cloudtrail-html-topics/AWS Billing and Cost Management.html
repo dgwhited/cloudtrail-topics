@@ -1258,6 +1258,9 @@
            <div class="table-container">
             <div class="table-contents">
              <table id="d0e2">
+              <caption>
+               Payments CloudTrail events
+              </caption>
               <thead>
                <tr>
                 <th>
@@ -2469,10 +2472,19 @@
              bcm-data-hub.amazonaws.com
             </code>
             as management events, at no additional charge.
-        Submitting and cancelling a query are write events, so a trail that excludes read-only events
-        still records every query. Each event records the identity, the time, and the source address.
-        Events for creating, reading, listing, updating, and tagging datasets carry the dataset ARN,
-        and
+            <code class="code">
+             StartQueryExecution
+            </code>
+            and
+            <code class="code">
+             CancelQueryExecution
+            </code>
+            are write events, so a
+        trail that excludes read-only events still records every query.
+           </p>
+           <p>
+            Each event records the identity, the time, and the source address. Events for creating,
+        reading, listing, updating, and tagging datasets carry the dataset ARN, and
             <code class="code">
              DeleteDataset
             </code>
@@ -2485,13 +2497,16 @@
              CancelQueryExecution
             </code>
             events name the query
-        execution. Other query events name no resource. The SQL is redacted from the event, and the
-        agent states the SQL alongside the answer. A dataset name and its tags do appear in events, so keep
-        confidential information out of both.
+        execution. Other query events name no resource.
            </p>
            <p>
-            Agents share a role, so AWS Ops Agent for FinOps stamps the asking user's IAM unique identifier
-        onto the session as
+            CloudTrail events don't include the SQL. The agent shows the SQL with its answer. A
+        dataset name and its tags appear in events, so keep confidential information out of
+        both.
+           </p>
+           <p>
+            Because agents share a role, AWS Ops Agent for FinOps adds the asking user's IAM unique identifier
+        to the session as
             <code class="code">
              sourceIdentity
             </code>
@@ -2501,7 +2516,7 @@
              userIdentity.sessionContext.sourceIdentity
             </code>
             . A single-account agent's
-        events land in its own account. An organization-wide agent's events land in the management
+        events are recorded in its own account. An organization-wide agent's events are recorded in the management
         account, even when the agent runs in a delegated administrator account, because the agent reads
         through
             <code class="code">
@@ -2514,7 +2529,7 @@
             Data Hub CloudTrail events
            </h4>
            <p>
-            This section shows a full list of the CloudTrail events for the Data Hub feature, from
+            The following table lists the CloudTrail events for the Data Hub feature, from
           the AWS Billing console and from AWS Ops Agent for FinOps. These CloudTrail events use
             <code class="code">
              bcm-data-hub.amazonaws.com
@@ -2524,6 +2539,9 @@
            <div class="table-container">
             <div class="table-contents">
              <table id="d0e7">
+              <caption>
+               Data Hub CloudTrail events
+              </caption>
               <thead>
                <tr>
                 <th>
@@ -2718,8 +2736,15 @@
             </div>
             <div class="awsdocs-note-text">
              <p>
-              Submitting and cancelling a query are write events, so a trail that excludes read-only
-            events still records every query. Events for creating, reading, listing, updating, and
+              <code class="code">
+               StartQueryExecution
+              </code>
+              and
+              <code class="code">
+               CancelQueryExecution
+              </code>
+              are write
+            events, so a trail that excludes read-only events still records every query. Events for creating, reading, listing, updating, and
             tagging datasets carry the dataset ARN, and
               <code class="code">
                DeleteDataset

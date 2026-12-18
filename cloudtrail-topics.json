@@ -341,18 +341,6 @@
     "Support began": "12/15/2020",
     "Link": "https://docs.aws.amazon.com/location/latest/developerguide/logging-using-cloudtrail.html"
   },
-  "Amazon Lookout for Equipment": {
-    "AWS Service": "Amazon Lookout for Equipment",
-    "CloudTrail Topics": "Monitoring Amazon Lookout for Equipment",
-    "Support began": "12/01/2020",
-    "Link": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/monitoring-overview.html"
-  },
-  "Amazon Lookout for Metrics": {
-    "AWS Service": "Amazon Lookout for Metrics",
-    "CloudTrail Topics": "Viewing Amazon Lookout for Metrics API activity in AWS CloudTrail",
-    "Support began": "12/08/2020",
-    "Link": "https://docs.aws.amazon.com/lookoutmetrics/latest/dev/monitoring-cloudtrail.html"
-  },
   "Amazon Machine Learning": {
     "AWS Service": "Amazon Machine Learning",
     "CloudTrail Topics": "Logging Amazon ML API Calls By Using AWS CloudTrail",
@@ -460,12 +448,6 @@
     "CloudTrail Topics": "Logging Amazon Q Developer API calls using AWS CloudTrail",
     "Support began": "11/28/2023",
     "Link": "https://docs.aws.amazon.com/amazonq/latest/aws-builder-use-ug/logging-using-cloudtrail.html"
-  },
-  "Amazon Quantum Ledger Database (Amazon QLDB)": {
-    "AWS Service": "Amazon Quantum Ledger Database (Amazon QLDB)",
-    "CloudTrail Topics": "Logging Amazon QLDB API Calls with AWS CloudTrail",
-    "Support began": "09/10/2019",
-    "Link": ""
   },
   "AWS Quick": {
     "AWS Service": "AWS Quick",
@@ -748,12 +730,6 @@
     "CloudTrail Topics": "Logging AWS Billing Conductor API calls using AWS CloudTrail",
     "Support began": "03/12/2024",
     "Link": "https://docs.aws.amazon.com/billingconductor/latest/userguide/logging-using-cloudtrail.html"
-  },
-  "AWS BugBust": {
-    "AWS Service": "AWS BugBust",
-    "CloudTrail Topics": "Logging BugBust API calls using CloudTrail",
-    "Support began": "06/24/2021",
-    "Link": ""
   },
   "AWS Certificate Manager": {
     "AWS Service": "AWS Certificate Manager",
@@ -1211,12 +1187,6 @@
     "Support began": "06/08/2023",
     "Link": "https://docs.aws.amazon.com/payment-cryptography/latest/userguide/monitoring-cloudtrail.html"
   },
-  "AWS Private 5G": {
-    "AWS Service": "AWS Private 5G",
-    "CloudTrail Topics": "Logging AWS Private 5G API calls using AWS CloudTrail",
-    "Support began": "08/11/2022",
-    "Link": ""
-  },
   "AWS Private Certificate Authority (AWS Private CA)": {
     "AWS Service": "AWS Private Certificate Authority (AWS Private CA)",
     "CloudTrail Topics": "Using CloudTrail",
@@ -1258,12 +1228,6 @@
     "CloudTrail Topics": "Logging and monitoring in Resource Groups",
     "Support began": "06/29/2018",
     "Link": "https://docs.aws.amazon.com/ARG/latest/userguide/security_logging-monitoring.html"
-  },
-  "AWS RoboMaker": {
-    "AWS Service": "AWS RoboMaker",
-    "CloudTrail Topics": "Logging AWS RoboMaker API Calls with AWS CloudTrail",
-    "Support began": "01/16/2019",
-    "Link": ""
   },
   "AWS Secrets Manager": {
     "AWS Service": "AWS Secrets Manager",

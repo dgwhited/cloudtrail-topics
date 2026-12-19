@@ -714,6 +714,79 @@
             </em>
             .
            </p>
+           <div class="awsdocs-note awsdocs-important">
+            <div class="awsdocs-note-title">
+             <awsui-icon name="status-warning" variant="error">
+             </awsui-icon>
+             <div class="awsdocs-block-title">
+              Log events for a table's indexes
+             </div>
+            </div>
+            <div class="awsdocs-note-text">
+             <p>
+              A data event for an operation on a secondary index, such as a
+              <code class="code">
+               Query
+              </code>
+              on an index, can list the index ARN in its resources instead
+                    of the table ARN. The resource type is still
+              <code class="code">
+               AWS::DynamoDB::Table
+              </code>
+              . The index ARN has the format
+              <code class="code">
+               arn:
+               <code class="replaceable">
+                partition
+               </code>
+               :dynamodb:
+               <code class="replaceable">
+                region
+               </code>
+               :
+               <code class="replaceable">
+                account-id
+               </code>
+               :table/
+               <code class="replaceable">
+                table-name
+               </code>
+               /index/
+               <code class="replaceable">
+                index-name
+               </code>
+              </code>
+              .
+                    If you filter on
+              <code class="code">
+               resources.ARN
+              </code>
+              with the
+              <code class="code">
+               Equals
+              </code>
+              operator and only the table ARN, CloudTrail can miss events for the table's indexes.
+                    To log events for a table and its indexes, use
+              <code class="code">
+               Equals
+              </code>
+              with the
+                    table ARN and
+              <code class="code">
+               StartsWith
+              </code>
+              with the table ARN followed by
+              <code class="code">
+               /index/
+              </code>
+              . For an example, see
+              <a href="#ddb-cloudtrail-event-selector-examples">
+               Advanced event selector examples for DynamoDB
+              </a>
+              .
+             </p>
+            </div>
+           </div>
            <p>
             <b>
              Amazon DynamoDB
@@ -880,7 +953,15 @@
               <code class="code">
                GetRecords
               </code>
-              calls, you are charged by CloudTrail for the data event logs. This might result in unexpected CloudTrail charges.
+              calls, you are charged by CloudTrail for the data event logs. This might result in unexpected CloudTrail charges. For global tables with replicas in other AWS accounts, replication reads appear as AWS service events named
+              <code class="code">
+               ReadDataForReplication
+              </code>
+              instead of
+              <code class="code">
+               GetRecords
+              </code>
+              .
              </p>
              <p>
               To avoid unexpected CloudTrail charges, do one of the following:
@@ -891,14 +972,14 @@
                 <p>
                  Use the
                  <b>
-                  Exclude AWS service-initiated events
+                  Exclude AWS service initiated events
                  </b>
                  log selector template.
                 </p>
                </li>
                <li class="listitem">
                 <p>
-                 Add an advanced event selector filter with
+                 Add advanced event selector filters with
                  <code class="code">
                   userIdentity.arn
                  </code>
@@ -907,8 +988,31 @@
                   NotStartsWith
                  </code>
                  <code class="code">
-                  AWSServiceRoleFor
+                  arn:
+                  <code class="replaceable">
+                   partition
+                  </code>
+                  :sts::
+                  <code class="replaceable">
+                   account-id
+                  </code>
+                  :assumed-role/AWSServiceRoleFor
                  </code>
+                 and
+                 <code class="code">
+                  eventType
+                 </code>
+                 set to
+                 <code class="code">
+                  NotEquals
+                 </code>
+                 <code class="code">
+                  AwsServiceEvent
+                 </code>
+                 . For an example, see
+                 <a href="#ddb-cloudtrail-event-selector-examples">
+                  Advanced event selector examples for DynamoDB
+                 </a>
                  .
                 </p>
                </li>
@@ -922,6 +1026,393 @@
               in the AWS CloudTrail User Guide.
              </p>
             </div>
+           </div>
+           <h4 id="ddb-cloudtrail-event-selector-examples">
+            Advanced event selector examples for DynamoDB
+           </h4>
+           <p>
+            The following examples show common advanced event selector configurations for
+                    logging DynamoDB data events in CloudTrail. Use these configurations to control which
+                    DynamoDB API calls CloudTrail logs and to avoid unexpected charges. For the fields and
+                    operators that you can use, see
+            <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/filtering-data-events.html">
+             Filtering
+                        data events by using advanced event selectors
+            </a>
+            in the AWS CloudTrail User
+                    Guide.
+           </p>
+           <p>
+            Each example is one advanced event selector. Before you apply one, keep the
+                    following in mind:
+           </p>
+           <div class="itemizedlist">
+            <ul class="itemizedlist">
+             <li class="listitem">
+              <p>
+               The
+               <code class="code">
+                put-event-selectors
+               </code>
+               command replaces all of a trail's
+                            event selectors. Run
+               <code class="code">
+                aws cloudtrail get-event-selectors --trail-name
+                <code class="replaceable">
+                 trail-name
+                </code>
+               </code>
+               first, and pass the
+                            example in the
+               <code class="code">
+                --advanced-event-selectors
+               </code>
+               array together
+                            with every selector that you want to keep, such as your management
+                            events selector.
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               CloudTrail logs an event if it matches any selector in the array. A
+                            condition that excludes events applies only to the selector that
+                            contains it. Put exclusion conditions in the same selector that includes
+                            the events, or another selector might still log them.
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               To log only write operations, add a
+               <code class="code">
+                readOnly
+               </code>
+               condition
+                            with
+               <code class="code">
+                Equals
+               </code>
+               set to
+               <code class="code">
+                false
+               </code>
+               .
+              </p>
+             </li>
+             <li class="listitem">
+              <p>
+               The examples use the
+               <code class="code">
+                aws
+               </code>
+               partition. For Regions in other
+                            partitions, such as AWS GovCloud (US) Regions, replace
+               <code class="code">
+                aws
+               </code>
+               in each ARN with your partition.
+              </p>
+             </li>
+            </ul>
+           </div>
+           <div class="variablelist">
+            <dl>
+             <dt>
+              <span class="term">
+               Log all data events for all DynamoDB tables
+              </span>
+             </dt>
+             <dd>
+              <p>
+               This selector logs DynamoDB table data events in the Regions that your trail covers. For tables with streams enabled, it also logs DynamoDB Streams events and events that AWS services initiate, such as global tables replication.
+              </p>
+              <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
+    "Name": "Log all DynamoDB table data events",
+    "FieldSelectors": [
+        <span>{</span>
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        <span>{</span>
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        }
+    ]
+}</code></pre>
+             </dd>
+             <dt>
+              <span class="term">
+               Log data events for a specific table and its indexes
+              </span>
+             </dt>
+             <dd>
+              <p>
+               To log events for a table and all of its global and local secondary indexes, filter on
+               <code class="code">
+                resources.ARN
+               </code>
+               with two conditions. The
+               <code class="code">
+                Equals
+               </code>
+               condition matches the table, and the
+               <code class="code">
+                StartsWith
+               </code>
+               condition matches its indexes. CloudTrail logs an event that meets either condition. For more information, see
+               <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/filtering-data-events.html#filtering-data-events-conditions">
+                How CloudTrail evaluates multiple conditions for a field
+               </a>
+               in the AWS CloudTrail User Guide.
+              </p>
+              <p>
+               End the
+               <code class="code">
+                StartsWith
+               </code>
+               value with
+               <code class="code">
+                /index/
+               </code>
+               . If you use only the table ARN as the prefix, the filter also matches other tables whose names start with the same characters, such as
+               <code class="code">
+                my-table-archive
+               </code>
+               . This selector also logs DynamoDB Streams events for the table. To exclude them, add the
+               <code class="code">
+                eventName
+               </code>
+               condition from the next example to this selector.
+              </p>
+              <p>
+               For a global table, each replica has its own ARN in its own Region. To log every replica, add each replica's table ARN to
+               <code class="code">
+                Equals
+               </code>
+               and each replica's
+               <code class="code">
+                /index/
+               </code>
+               prefix to
+               <code class="code">
+                StartsWith
+               </code>
+               .
+              </p>
+              <p>
+               In the following example, replace the table ARN with your table's ARN in both conditions.
+              </p>
+              <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
+    "Name": "Log data events for a table and its indexes",
+    "FieldSelectors": [
+        <span>{</span>
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        <span>{</span>
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        },
+        <span>{</span>
+            "Field": "resources.ARN",
+            "Equals": ["arn:aws:dynamodb:us-east-1:111122223333:table/my-table"],
+            "StartsWith": ["arn:aws:dynamodb:us-east-1:111122223333:table/my-table/index/"]
+        }
+    ]
+}</code></pre>
+             </dd>
+             <dt>
+              <span class="term">
+               Log table events and exclude DynamoDB Streams events
+              </span>
+             </dt>
+             <dd>
+              <p>
+               If you specify
+               <code class="code">
+                AWS::DynamoDB::Table
+               </code>
+               as the resource type for tables with streams enabled, CloudTrail logs both table and streams events by default. To exclude streams events, add an
+               <code class="code">
+                eventName
+               </code>
+               condition that uses
+               <code class="code">
+                NotEquals
+               </code>
+               to exclude the streams API calls (
+               <code class="code">
+                GetRecords
+               </code>
+               and
+               <code class="code">
+                GetShardIterator
+               </code>
+               ). This condition doesn't exclude replication reads for global tables with replicas in other AWS accounts, which appear as
+               <code class="code">
+                ReadDataForReplication
+               </code>
+               events. To exclude those, use the conditions in the next example.
+              </p>
+              <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
+    "Name": "Log table events excluding streams",
+    "FieldSelectors": [
+        <span>{</span>
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        <span>{</span>
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        },
+        <span>{</span>
+            "Field": "eventName",
+            "NotEquals": ["GetRecords", "GetShardIterator"]
+        }
+    ]
+}</code></pre>
+             </dd>
+             <dt>
+              <span class="term">
+               Exclude AWS service events and service-linked role sessions
+              </span>
+             </dt>
+             <dd>
+              <p>
+               DynamoDB internal operations, such as global tables replication, can generate data events (for example,
+               <code class="code">
+                GetRecords
+               </code>
+               calls). DynamoDB doesn't charge you for these internal
+               <code class="code">
+                GetRecords
+               </code>
+               calls, but CloudTrail charges you to log them as data events. To exclude these events, add a
+               <code class="code">
+                userIdentity.arn
+               </code>
+               condition for sessions of AWS service-linked roles and an
+               <code class="code">
+                eventType
+               </code>
+               condition for AWS service events. You need both conditions. Replication within one account calls
+               <code class="code">
+                GetRecords
+               </code>
+               as the
+               <code class="code">
+                AWSServiceRoleForDynamoDBReplication
+               </code>
+               service-linked role, which the
+               <code class="code">
+                userIdentity.arn
+               </code>
+               condition excludes. Replication for replicas in other accounts appears as
+               <code class="code">
+                ReadDataForReplication
+               </code>
+               AWS service events, which the
+               <code class="code">
+                eventType
+               </code>
+               condition excludes. These are the same conditions that the
+               <b>
+                Exclude AWS service initiated events
+               </b>
+               log selector template in the CloudTrail console uses.
+              </p>
+              <p>
+               The
+               <code class="code">
+                userIdentity.arn
+               </code>
+               condition excludes data events from every AWS service-linked role in the account, not only DynamoDB roles. For an organization trail, add one value for each member account, with that account's ID. To exclude only DynamoDB replication and keep events from other services' service-linked roles, use
+               <code class="code">
+                arn:aws:sts::
+                <code class="replaceable">
+                 account-id
+                </code>
+                :assumed-role/AWSServiceRoleForDynamoDBReplication
+               </code>
+               as each value instead.
+              </p>
+              <p>
+               In the following example, replace
+               <code class="replaceable">
+                111122223333
+               </code>
+               with your account ID.
+              </p>
+              <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
+    "Name": "Log DynamoDB data events excluding service-initiated events",
+    "FieldSelectors": [
+        <span>{</span>
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        <span>{</span>
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        },
+        <span>{</span>
+            "Field": "userIdentity.arn",
+            "NotStartsWith": ["arn:aws:sts::111122223333:assumed-role/AWSServiceRoleFor"]
+        },
+        <span>{</span>
+            "Field": "eventType",
+            "NotEquals": ["AwsServiceEvent"]
+        }
+    ]
+}</code></pre>
+             </dd>
+             <dt>
+              <span class="term">
+               Combine the conditions for one table
+              </span>
+             </dt>
+             <dd>
+              <p>
+               The following selector logs data events for one table and its indexes, and excludes DynamoDB Streams events and events that AWS services initiate. In the example, replace the table ARN with your table's ARN in both
+               <code class="code">
+                resources.ARN
+               </code>
+               conditions, and replace
+               <code class="replaceable">
+                111122223333
+               </code>
+               with your account ID.
+              </p>
+              <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json"><span>{</span>
+    "Name": "Log one table and its indexes, excluding streams and service-initiated events",
+    "FieldSelectors": [
+        <span>{</span>
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        <span>{</span>
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        },
+        <span>{</span>
+            "Field": "resources.ARN",
+            "Equals": ["arn:aws:dynamodb:us-east-1:111122223333:table/my-table"],
+            "StartsWith": ["arn:aws:dynamodb:us-east-1:111122223333:table/my-table/index/"]
+        },
+        <span>{</span>
+            "Field": "eventName",
+            "NotEquals": ["GetRecords", "GetShardIterator"]
+        },
+        <span>{</span>
+            "Field": "userIdentity.arn",
+            "NotStartsWith": ["arn:aws:sts::111122223333:assumed-role/AWSServiceRoleFor"]
+        },
+        <span>{</span>
+            "Field": "eventType",
+            "NotEquals": ["AwsServiceEvent"]
+        }
+    ]
+}</code></pre>
+             </dd>
+            </dl>
            </div>
            <awsdocs-copyright class="copyright-print">
            </awsdocs-copyright>
